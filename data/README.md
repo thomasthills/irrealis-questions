@@ -2,12 +2,13 @@
 
 The participant and question data were collected by Raz, Diaz and Kenett (2026). The original authors publish them on the Open Science Framework, in the project "Question asking and Aging" (https://osf.io/7m64a/). They are not re-hosted in this repository.
 
-The first time `analysis.Rmd` is knitted, it downloads the two files it needs into this folder, so that first run needs an internet connection. It then checks each file against the MD5 checksum of the version we analysed, and stops with a message if the file differs. You can also download the files by hand from OSF and put them here under the same names.
+The first time `analysis.Rmd` is knitted, it downloads the three files it needs into this folder, so that first run needs an internet connection. It then checks each file against the MD5 checksum of the version we analysed, and stops with a message if the file differs. You can also download the files by hand from OSF and put them here under the same names.
 
 | File | OSF location | MD5 |
 |---|---|---|
 | `YA + MA + OA.sav` | `Analysis/YA + MA + OA.sav` (https://osf.io/download/mf824/) | `08bd925e3076e3ca071066a8ed2b4b99` |
 | `AQT_Questions+ID_aging.xlsx` | `Results/AQT_Questions+ID_aging.xlsx` (https://osf.io/download/6b2c1e7ebe47b9820faada20/) | `9df4c2c9ce0854bdd10062a5dab75f10` |
+| `AUT_Ocsai2_results.csv` | `Results/AUT_Ocsai2_results.csv` (https://osf.io/download/6b30c82c17631715c16bbed2/) | `a5689d68bb997bad8a92d1f33e7577f8` |
 
 Please cite Raz, Diaz and Kenett (2026) when using these data.
 
@@ -18,7 +19,7 @@ One row per participant in Study 4, covering younger, middle-aged and older adul
 | Column | Description |
 |---|---|
 | `ID` | anonymous participant ID; links to the question file |
-| `AUT_Ocsai` | AUT originality, scored with OCSAI (mean over responses) |
+| `AUT_Ocsai` | earlier OCSAI originality scores, for younger and older adults only; `analysis.Rmd` replaces them with the scores in `AUT_Ocsai2_results.csv` |
 | `AUT_MAD` | AUT maximum associative distance |
 | `AUT_Fluency` | AUT fluency: number of uses per object, averaged over the three objects |
 | `AQT_Fluency` | AQT fluency: number of questions per object, averaged over the three objects |
@@ -27,7 +28,22 @@ One row per participant in Study 4, covering younger, middle-aged and older adul
 | `Education` | years of education, as recorded in the original data |
 | `Old` | 1 for the older-adult group (101 people), 0 otherwise |
 
-AUT originality is missing for the middle-aged group.
+## `AUT_Ocsai2_results.csv` (downloaded from OSF)
+
+AUT originality for all three age groups, one row per person (321 rows). These are the originality scores used in the analysis.
+
+| Column | Description |
+|---|---|
+| `ID` | anonymous participant ID; links to the participant file |
+| `Group` | age group: Younger, Middle or Older |
+| `N_AUT_responses` | number of alternative uses scored |
+| `AUT_Ocsai2` | AUT originality, scored with OCSAI (mean over responses) |
+
+When `analysis.Rmd` reads this file, it:
+
+1. restores two IDs that Excel had turned into numbers: `6.15E+05` is `614741e0`, and `6.61E+82` is `66057e78`;
+2. keeps only the 299 people in the cleaned participant data. This leaves out 20 older adults who are not in the participant file, and one ID that appears in two age groups;
+3. stops with a message if anyone has no score, or if the number of uses scored differs from `AUT_Fluency` in the participant file.
 
 ## `AQT_Questions+ID_aging.xlsx` (downloaded from OSF)
 
