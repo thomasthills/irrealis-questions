@@ -1,8 +1,8 @@
-# Beyond the World as Given: Entropy and Irrealis in Question Asking and Creativity
+# Beyond the World as Given: Entropy and Irrealis in Question Asking Predict Creativity
 
 Code to reproduce every analysis, table and figure in
 
-> Hills, T. T., & Hills, K. I. (in preparation). *Beyond the world as given: Entropy and irrealis in question asking and creativity.* Submitted to the *Journal of Intelligence*.
+> Hills, T. T., & Hills, K. I. (in preparation). *Beyond the world as given: Entropy and irrealis in question asking predict creativity.* Submitted to the *Journal of Intelligence*.
 
 The analysis re-uses a published data set of 6,378 questions from 297 adults who completed the Alternative Questions Task (AQT) and the Alternative Uses Task (AUT) (Raz, Diaz & Kenett, 2026). The original authors publish these data on OSF (https://osf.io/7m64a/), and the analysis downloads them from there (see `data/README.md`). Each question is coded for its question frame and for irrealis (*would*, *could*, *might*, *what if*), and hierarchical choice models with a flattening parameter (τ) and an irrealis bias (γ) are fitted to each person's frame choices.
 
