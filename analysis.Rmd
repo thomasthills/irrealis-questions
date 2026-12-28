@@ -1,5 +1,5 @@
 ---
-title             : "Entropy and Irrealis in Question Asking and Creativity"
+title             : "Beyond the World as Given: Entropy and Irrealis in Question Asking Predict Creativity"
 shorttitle        : "Entropy and Irrealis"
 
 author: 
@@ -16,13 +16,13 @@ affiliation:
   - id            : "1"
     institution   : "Department of Psychology, University of Warwick"
   - id            : "2"
-    institution   : "some place"
+    institution   : "Independent Researcher"
 
 
 authornote: |
 
 abstract: |
-   Past research has suggested that asking complex questions and creativity share underlying psychological processes. We explore two processes underlying question asking—entropy modulation theory and a new process we call irrealis—using computational models and a data set of 6,378 questions from 297 adults who completed the Alternative Questions Task and the Alternative Uses Task (Raz et al., 2026).  Entropy modulation increases access across semantic space leading more creative individuals to produce less predictable responses. Irrealis is the capacity to deviate from the world as given (realis) and is a syntactic property identified across languages. Using model comparison and parameter fitting to individuals using hierarchical empirical Bayes, we demonstrate that irrealis extends entropy modulation theory to explain question complexity and creativity. Coding each question for its lead question word (question frame) and irrealis markers,  our results show that irrealis framing relates to an individual's question complexity and to their originality in the Alternative Uses Task. Fitting question frames with an entropy-governing temperature parameter ($\tau$) and an irrealis bias ($\gamma$), model results show that both $\tau$ and $\gamma$ are statistically warranted above simpler models. In addition, people with higher entropy (higher $\tau$) and higher irrealis (higher $\gamma$) produce more complex questions and more original AUT responses. These results suggest that creativity may involve both entropy-modulated associative components and generative irrealis components that explore more hypothetical alternatives beyond the world as given. 
+   The ability to ask good questions is often highlighted as an important cognitive skill, underpinning scientific and economic innovation. Might question asking and creativity share underlying processes? We explore two processes, one previously shown to be related to creativity---entropy modulation---and a second process called irrealis. Entropy modulation increases access across semantic space leading more creative individuals to produce less predictable responses. Irrealis is the capacity to deviate from the world as given (realis) and is a linguistic property identified across languages. We test these processes using computational models and a data set of 6378 questions from 297 adults who completed the Alternative Questions Task and the Alternative Uses Task (Raz et al., 2026). Using model comparison and parameter fitting to individuals using hierarchical empirical Bayes, we demonstrate that irrealis extends entropy modulation theory to explain question complexity and creativity. Coding each question for its lead question word (question frame) and irrealis markers,  our results show that irrealis framing relates to an individual's question complexity and to their originality in the Alternative Uses Task. Fitting question frames with an entropy-governing temperature parameter ($\tau$) and an irrealis bias ($\gamma$), model results show that both $\tau$ and $\gamma$ are statistically warranted above simpler models. In addition, people with higher temperature (higher $\tau$) and higher irrealis (higher $\gamma$) produce more complex questions and more original AUT responses. These results suggest that creativity may involve both entropy-modulated associative components and generative irrealis components that explore more hypothetical and remote possibilities. 
    
 keywords          : "creativity, computational modeling, cognitive entropy, irrealis, linguistics"
 wordcount         : "X"
@@ -98,43 +98,44 @@ f2 <- function(x, d = 2) formatC(x, digits = d, format = "f")
 
 ## Introduction
 
+How humans are able to speculate about possible worlds, beyond the world as given, remains one of the fundamental mysteries of human cognition. Question asking is one obvious pathway to accessing the unknown, but research on question asking, what motivates it, and what cognitive processes produce it, has only begun to increase in the last few years. Some of this work has shown that creative questions are often rated as more complex (using Bloom's taxonomy) and that this complexity predicts creativity in other tasks [@raz2027psychology; @raz2025role; @raz2026aging; @acar2023kind]. Yet what mechanisms generate this complexity and how this is related to creativity more generally remain open questions. The present work takes these questions as its inspiration.
 
-What is the relationship between question asking and creativity? In a recent review of question asking, @raz2027psychology speculate that the relationship may partly be that cognitive mechanisms that support question asking are also shared with creativity. If this were true, it makes a number of predictions. For example, one dominant framework for understanding creativity is in relation to associations, whereby creativity is a consequence of how information is accessed from associative memory. Evidence suggests that this access is a consequence of both how memory is structured and the processes used to access it, with more creative people producing less predictable associations [@beaty2023associative;@hills2025entropy]. Thus, one prediction is that question asking will follow what associations would predict. A second prediction is that more creative people will produce less predictable questions. Another aspect of creativity that is less well explored is that of imagination, or exploring more hypothetical or speculative possibilities. Question asking offers a unique way to explore this. By exploring the different ways people ask questions, we can investigate to what extent questions deviate from the world as given. This is because many languages have a grammatical mood, referred to as the subjunctive or the conditional, that imply possible (as opposed to certain) realities. Linguists call this mood irrealis (contrasted with realis). 
+In a recent review of question asking, @raz2027psychology speculate that question asking and creativity share cognitive mechanisms. If this were true, a number of predictions would follow. For example, one dominant framework posits that creativity is a consequence of how information is accessed from associative memory, with more creative people producing less predictable associations [@beaty2023associative;@hills2025entropy]. If question asking follows a similar logic, one prediction is that more creative people will ask less predictable questions, deviating further from associative predictions. Another aspect of creativity that is less well explored is that of imagination, or exploring more hypothetical or speculative possibilities that diverge from prior experience [@benedek2018create;@kind2022imagination;@moore2022evolution]. Question asking offers a unique way to explore this. By exploring the different ways people ask questions, we can investigate to what extent questions deviate from the world as given. This is because many languages have a grammatical mood, referred to as the subjunctive or the conditional, that implies possible (as opposed to certain) realities. Linguists call this mood irrealis (contrasted with realis). If irrealis reflects a cognitive capacity to stretch the limits of the possible, we may additionally predict that creative people are more likely to invoke irrealis when asking questions.
 
-This article explores the relationship between question asking, associative predictability, and irrealis by developing a competing set of models to explain their relationships. Then we ask how the best fitting model's parameters, fit to each participants data, predict their abilities in a different creativity task, the Alternative Uses Task. Before formally testing these relationship,  we first briefly explore associative theories of creativity and its relationship with entropy. Then we will explain how a linguistic approached based on irrealis offers further potential insight into question asking. 
+This article explores the relationship between question asking, associative predictability, and irrealis by developing a competing set of models to explain their relationships. Then we ask how the best fitting model's parameters, fit to each participant's data, predict their abilities in a different creativity task called the Alternative Uses Task. Before formally testing these relationships,  we first briefly explore associative theories of creativity and creativity's relationship with entropy. Then we explain how an approach based on irrealis offers further potential insight into question asking. 
 
 ## Creativity, Question Asking, and Entropy
 
 The associative theory of creativity proposes that creativity is underpinned by associative memory, and more creative individuals produce different patterns of associations [@mednick1962associative]. More recent developments of this theory focus on how creativity relies on access to learned associations embedded in a cognitive representation [@beaty2023associative]. Work in this area has demonstrated that accessing associations is both a consequence of associative structure and cognitive control  [@beaty2023associative; @hills2025entropy]. That is, one may access more original associations because one has learned those associations in the past, or one may access more original associations because one invokes a control process that facilitates a more distant associative search. Metaphorically, one can imagine that creativity is partly a consequence of the 'internal' map we use to guide memory search and partly a consequence of the way we search that map, what @hills2022mind refer to as the map and vehicle framework. 
 
-Once associations are accessed, an additional contribution of cognitive processes is made via information manipulation [@benedek2019toward;@green2024process]. For example, creativity may be about engaging more imaginative aspects of cognition that explore not just what exists in the world, but what could exist. Those more imaginative aspects would be more generative and explore more unreal or improbable alternatives. To give a more precise example, consider the questions one might produce if asked to generate unusual questions about a 'pencil'. One may consider associations of pencils such as sharpness or color, and ask "how sharp is it" or "what color is it?"  But a more imaginative question might ask "could a pencil be sharp enough to pierce an atom?"  or "could a pencil be colorless?"  These second kinds of questions are more hypothetical and may involve another dimension in addition to associative distance. Consider an example in which all that changes is the question frame: "did my dog eat my pencil" versus "could my dog eat my pencil?" The first is a question for which there is an actual truth value in the world, the second is a question about future possibility. Below we address this with more linguistic formalism, but here we are focusing on possibility. 
+Once associations are accessed, an additional contribution of cognitive processes is made via information manipulation [@benedek2019toward;@green2024process]. For example, creativity may be about engaging more imaginative aspects of cognition that explore not just what exists in the world, but what could exist. Those more imaginative aspects would be more generative and explore more unreal or improbable alternatives. To give a more precise example, consider the questions one might produce if asked to generate unusual questions about a 'pencil'. One may consider associations of pencils such as sharpness or colour, and ask "how sharp is it" or "what colour is it?"  But a more imaginative question might ask "could a pencil be sharp enough to pierce an atom?"  or "could a pencil be colourless?"  These second kinds of questions are more hypothetical and may involve another dimension in addition to associative distance. Consider an example in which all that changes is the question frame: "did my dog eat my pencil" versus "could my dog eat my pencil?" The first is a question for which there is an actual truth value in the world, the second is a question about future possibility. Below we address this with more linguistic formalism, but here we are focusing on possibility. 
 
 Prior research supports a potential role for 'possibility' in question asking. In research by @acar2023kind, participants generated "unusual" questions about various objects and the researchers classified these questions into four categories (open, closed, possibility, or temporal). One part of their analysis focused on unusual questions generated as part of the TTCT-Verbal, which also contained additional tasks including an Unusual Uses Task. For these tasks, people who asked more possibility questions also tended to produce more original and more total unusual uses overall. This is suggestive, but it also provides grounds for improvement. Originality and fluency are often correlated and people who ask more questions also tend to ask more open-ended questions. Thus, one limitation here is that the results may be largely driven by productivity. In addition, @acar2023kind's coding of possibility combines irrealis and realis (see below). A more precise coding may add more explanatory power to their proposal.
 
-In more recent work, @raz2024open explored question asking and creativity by comparing performance in the  Alternative Questions Task (AQT) and Alternative Uses Task (AUT). The AQT is modeled after the Unusual Questions Task, originally included in the Torrance Test of Creative Thinking (TTCT) (Torrance, 1966). Similar to the example given above, the AQT asks participants to provide original and creative questions to a set of common objects (a pencil, pillow, and sock). Raz and colleagues evaluated question complexity using Bloom's taxonomy using a Large Language Model (LLM) trained on a collection of human-rated responses (Raz et al., 2024). In Bloom's taxonomy, questions range from low to high complexity in relation to remembering, understanding, applying, analyzing, evaluating, and creating, respectively. In the AUT, participants were asked to produce as many alternative uses they could think of for a pen, a brick, and a paperclip. Then these responses were rated for originality using the OCSAI platform (Organisciak et al., 2023; Organisciak et al., 2024), which is an LLM trained on 27k human judgments, which is highly correlated with human assessments of originality. Results showed that measures of question complexity in the AQT were positively correlated with originality in the AUT (r=.213). 
+In more recent work, @raz2024open explored question asking and creativity by comparing performance in the  Alternative Questions Task (AQT) and Alternative Uses Task (AUT). The AQT is modelled after the Unusual Questions Task, originally included in the Torrance Test of Creative Thinking (TTCT) [@torrance1966torrance]. Similar to the example given above, the AQT asks participants to provide original and creative questions to a set of common objects (a pencil, pillow, and sock). Raz and colleagues evaluated question complexity using Bloom's taxonomy using a Large Language Model (LLM) trained on a collection of human-rated responses [@raz2024open]. In Bloom's taxonomy, questions range from low to high complexity in relation to remembering, understanding, applying, analysing, evaluating, and creating, respectively. In the AUT, participants were asked to produce as many alternative uses as they could think of for a pen, a brick, and a paperclip. Then these responses were rated for originality using the OCSAI platform [@organisciak2024open;@organisciak2023beyond], which is an LLM trained on 27k human judgments, which is highly correlated with human assessments of originality. Results showed that measures of question complexity in the AQT were positively correlated with originality in the AUT (*r*=.213). 
 
-The results from @acar2023kind and @raz2024open suggest potential relationships between question properties and creativity as measured by the alternative uses task, but they leave open the question as to what this connection might be in relation to cognitive mechanisms. The combination of associative and control-based mechanisms [@mednick1962associative; @beaty2023associative; @hills2025entropy] offers one possibility. By this account, more creative individuals tend to reduce the 'distance' to more distant associations in semantic space. This makes more distant associations more probable than for less creative individuals. As noted above, this could arise via structural differences in the semantic representation [@kenett2019semantic] or it could arise via control processes that use neural or cognitive noise to increase the probability of sampling more distant associations, leading to less predictable (higher entropy) associations [@hills2025entropy]. 
+The results from @acar2023kind and @raz2024open suggest potential relationships between question properties and creativity as measured by the alternative uses task, but they leave open the question as to what this connection might be in relation to cognitive mechanisms. The combination of associative and control-based mechanisms [@mednick1962associative; @beaty2023associative; @hills2025entropy] offers one possibility. By this account, more creative individuals tend to reduce the 'distance' to more distant associations in semantic space. This makes more distant associations more probable than for less creative individuals. As noted above, this could arise via structural differences in the semantic representation [@kenett2019semantic] or it could arise via control processes that use neural or cognitive noise to increase the probability of sampling more distant associations, leading to less predictable (higher entropy) associations [@hills2025entropy;@gabora2016possible]. 
 
-The role of control in manipulating the probability of associations, called entropy modulation theory, was originally explored using computational models to show that this theory explained a riddle in the creativity research regarding how more creative people produced both faster and less predictable associations [@hills2025entropy;@hills2025behavioral]. This theory offers a process explanation for creativity and one that potentially correlates with cogntive control. However, entropy modulation theory also provides a general framework for evaluating the production of less probable associations. This makes the model useful in yet another way, as it can provide a computational framework for exploring question asking. In particular, question words as documented by @acar2023kind exist along a continuum from more to less frequent. If we think of these words as reflecting _question frames_, then entropy modulation suggests that individuals may sample these question frames in proportion to their associative frequency. However, if question asking and creativity are underpinned by similar cognitive mechanisms, then we may also predict that asking less predictable questions (higher entropy question frames) will predict creativity in a separate task. 
+The role of control in manipulating the probability of associations, called entropy modulation theory, was originally explored using computational models to show that this theory explained a riddle in the creativity research regarding how more creative people produced both faster and less predictable associations [@hills2025entropy;@hills2025behavioral]. This theory offers a process explanation for creativity and one that potentially correlates with cognitive control. However, entropy modulation theory also provides a general framework for evaluating the production of less probable associations. This makes the model useful in yet another way, as it can provide a computational framework for exploring question asking. In particular, question words as documented by @acar2023kind exist along a continuum from more to less frequent. If we think of these words as reflecting _question frames_, then entropy modulation suggests that individuals may sample these question frames in proportion to their associative frequency. However, if question asking and creativity are underpinned by similar cognitive mechanisms, then we may also predict that asking less predictable questions (higher entropy question frames) will predict creativity in a separate task. 
 
 ## Irrealis
 
 A second possibility is that question frames invoke different kinds of cognitive processing, which cannot be directly incorporated into a purely associative framework. Linguistics invites such a distinction, where language can be divided into language that reflects a real, existing relationship in the world, and language that reflects possibility. Modal flavour is one aspect of this distinction and specifies the kind of possibility or necessity a modal word specifies. In English, common modal auxiliary verbs are *can*, *could*, *will*, and *would*. For example, *can* usually asks what an actual object is able to do, whereas *would* can ask about situations that need not be actual and are more hypothetical [@bybee1998irrealis;@cristofaro2012descriptive]. Linguistic markers indicating more hypothetical  events are part of the linguistic definition of irrealis. According to @van1997syntax, one can think of grammatical features associated with possibility “as covering a semantic continuum ranging from necessity (and realis) at one end to possibility (and irrealis) at the
-other” (Van Valin and LaPolla 1997: 41). Questions provide an ideal environment for exploring this distinction.
+other” (p. 41). Questions provide an ideal environment for exploring this distinction.
 
-In linguistic typology, irrealis marks situations presented as existing only in thought rather than as actualised [@mithun1995relativity; @elliott2000realis; @palmer2001mood]. Irrealis markers across languages vary considerably, but tend to cover futures, conditionals, imperatives, obligation, negation and, in some languages, questions themselves. Because of this variation, irrealis as a linguistic typology is defined differently by various scholars (@bybee1998irrealis; @dehaan2012irrealis; @cristofaro2012descriptive; @vonprince2022irrealis). Indeed whether irrealis is a single cross-linguistic grammatical category is controversial [@bybee1998irrealis; @dehaan2012irrealis; @cristofaro2012descriptive]. However, even the most convincing critics of irrealis as a linguistic category agree that irrealis as a conceptual category is sound [see @bybee1998irrealis]. For our purposes, the question we focus on here is whether or not irrealis is a sound 'cognitive' category and potentially one that can be incorporated into a cognitive model. 
+In linguistics, irrealis refers to lexical semantic markers that indicate situations are not actual, but exist only as possibility, often conditional on changes in the past or future [@mithun1995relativity; @elliott2000realis; @palmer2001mood]. Irrealis markers across languages vary considerably, but can involve futures, conditionals, imperatives, obligation, negation, and questions themselves. Because of this variation, irrealis as a linguistic category is defined differently by different researchers [@bybee1998irrealis; @dehaan2012irrealis; @cristofaro2012descriptive; @vonprince2022irrealis]. As such, whether irrealis is a single cross-linguistic grammatical category is controversial [@bybee1998irrealis; @dehaan2012irrealis; @cristofaro2012descriptive]. Reassuringly for the present article, even the most convincing critics of irrealis as a linguistic category agree that irrealis as a conceptual category is sound [see @bybee1998irrealis]. For our purposes, the question we focus on here is whether or not irrealis is a sound 'cognitive' category and potentially one that can be incorporated into a cognitive model. 
 
-Our approach is supported by a recent defence of irrealis that divides the irrealis domain into the _counterfactual_ and the _remotely possible_ [@vonprince2022irrealis]. That is, one may consider irrealis as deviations from the actual past, or deviations from the future that might occur given what is known. This definition of irrealis is similar to the subjunctive mood, which is the grammatical category that governs possibility and non realities [@givon1994irrealis]. One may therefore view irrealis and realis in reference to truth values, in which realis is always true and irrealis can only be true if “the consequent is true in the antecedent-world” (p.544)  [@davis1979indicative], e.g. the sentence “If I had X, I would do Y” can only be true if you would do Y if you existed in a possible world where you had X. In this article, we take this more conservative view of irrealis, defining it using subjective mood. 
+Our approach is supported by a recent defence of irrealis that divides the irrealis domain into the _counterfactual_ and the _remotely possible_ [@vonprince2022irrealis]. That is, one may consider irrealis as deviations from the actual past, or deviations from the future that might occur given what is known. This definition of irrealis is similar to the subjunctive mood, which is the grammatical category that governs possibility and non-realities [@givon1994irrealis]. One may therefore view irrealis and realis in reference to truth values, in which realis refers to conditions that have a clear truth value and irrealis is only true if “the consequent is true in the antecedent-world” (p.544)  [@davis1979indicative], e.g. the sentence “If I had X, I would do Y” can only be true if you would do Y if you existed in a possible world where you had X. In this article, we take this more conservative view of irrealis---defining it using modals best associated with the conditional and subjunctive moods---which we also code in various ways for robustness. 
 
 ## The Present Article
 
-We hypothesize that question asking and creativity are related via the processes of irrealis and entropy. We predict that individuals who ask more irrealis questions in the AQT will 1) produce more complex questions as evaluated by Bloom's taxonomy, and 2) produce more original uses in the AUT. Second, based on entropy modulation theory and @raz2027psychology, we predict that people who produce less probable question frames (as measured in relation to question frame frequency) will produce more original uses in the AUT. We also predict that irrealis and entropy will each add independent explanatory power to a computational model of question asking process, each explaining unique predictive variance in the originality of AUT. To address these questions, we first develop a coding for irrealis in question asking, and then develop a series of computational models to test the ability of entropy modulation and irrealis to explain the data. By fitting paramaters for entropy and irrealis to each individual based on their data, we then test the ability of these parameters to predict originality in AUT. 
+We hypothesise that question asking and creativity are related via the processes of irrealis and entropy. We predict that individuals who ask more irrealis questions in the AQT will 1) produce more complex questions as evaluated by Bloom's taxonomy, and 2) produce more original uses in the AUT. Second, based on entropy modulation theory and @raz2027psychology, we predict that people who produce less probable question frames (as measured in relation to question frame frequency) will produce more original uses in the AUT. We also predict that irrealis and entropy will each add independent explanatory power to a computational model of the question asking process, each explaining unique predictive variance in the originality of AUT. To address these questions, we first develop a coding for irrealis in question asking, and then develop a series of computational models to test the ability of entropy modulation and irrealis to explain the data. By fitting parameters for entropy and irrealis to each individual based on their data, we then test the ability of these parameters to predict originality in AUT. Though based on past research, the predictions in this work are not preregistered and should be considered exploratory.
 
 # Methods
 
 ## Participants 
 
-The data come from @raz2026aging. Adults were recruited on Prolific from the United States and the United Kingdom and pre-screened for English fluency. Participants were collected from three age groups: younger adults (20–41 years, *n* = 100), middle-aged adults (40–60, *n* = 100) and older adults (59–80, *n* = 101). After removing participants with blank participant IDs, duplicate IDs, and participants with no questions, this left 6,378 questions from 297 participants (98 younger, 98 middle-aged, 101 older). Though some effects of age were found in the original article (though not with question complexity), here we treat this sample as a representative group and include covariates for age where appropriate. 
+The data come from @raz2026aging, which recruited adults from the US and UK on Prolific, pre-screening for English fluency. Participants were collected from three age groups: younger adults (20–41 years, *n* = 100), middle-aged adults (40–60, *n* = 100) and older adults (59–80, *n* = 101), as downloaded from the OSF for the article. We removed participants with blank participant IDs, duplicate IDs, and participants with no questions, leaving 6378 questions from 297 participants (98 younger, 98 middle-aged, 101 older). Though some effects of age were found in the original article (though not with question complexity), here we treat this sample as a representative group and include covariates for age where appropriate. 
 
 ## Procedure
 
@@ -142,7 +143,7 @@ Participants completed multiple tasks in the original data collection. Here we f
 
 ## _Alternative Questions Task (AQT)_ 
 
-Participants were asked to produce as many creative and unusual questions as they could for a pencil, a sock, and a pillow, with two minutes provided per object. Creative questions were defined for participants as questions that "strike people as clever, unusual, interesting, uncommon, humorous, innovative, or different" [@raz2026aging]. No examples were given. Participants were provided with 30 response fields and entered there responses on the same page such that they could see their previous responses. 
+Participants were asked to produce as many creative and unusual questions as they could for a pencil, a sock, and a pillow, with two minutes provided per object. Participants were told that creative questions "strike people as clever, unusual, interesting, uncommon, humorous, innovative, or different" [@raz2026aging]. No examples were provided. Participants were presented with 30 empty fields to enter their responses. These were all provided on the same page such that they could see their previous responses. 
 
 ## _Alternative Uses Task (AUT)_ 
 
@@ -154,27 +155,15 @@ Participants were asked to produce as many creative uses as they could for a kni
 
 Each question was scored on Bloom's revised taxonomy, ranked from least complex to most complex in order of remembering, understanding, applying, analysing, evaluating, and creating [@krathwohl2002revision]. The ranking was produced by a fine-tuned large language model trained on human complexity ratings, which showed good agreement with human judgments [@raz2026automated]. A participant's AQT Complexity is the mean complexity score over all their questions.
 
-## _AUT: Originality_  
-
-An automated originality score for each participant's alternative uses. This was produced by a fine-tuned language model [OCSAI; @organisciak2023beyond]. No middle-aged participants had this score, so the originality analysis uses only younger and older adults. 
-
-## _AUT: Maximum Associative Distance_ 
-
-The semantic distance between the object (cue word) and the most distant word in each response [@yu2023mad]. This was done by assigning each word to a vectorized position in a high-dimensional semantic space using the MAD python package [@raz2025role], and then measuring the distance between words. An individual's AUT MAD is their average across the 3 items. 
-
-## _AUT: Fluency_ 
-
-The number of uses per object a participant produces averaged across the 3 items.
-
-
-
 ```{r osf-download, cache=FALSE, include=FALSE}
 # the raz, diaz & kenett (2026) data are on osf (https://osf.io/7m64a/); this chunk downloads them
 # each file's osf download link and its md5 checksum (a fingerprint of the exact file we analysed)
 osf_files <- data.frame(
-  file = c("data/YA + MA + OA.sav", "data/AQT_Questions+ID_aging.xlsx"),
-  url  = c("https://osf.io/download/mf824/", "https://osf.io/download/6b2c1e7ebe47b9820faada20/"),
-  md5  = c("08bd925e3076e3ca071066a8ed2b4b99", "9df4c2c9ce0854bdd10062a5dab75f10"))
+  file = c("data/YA + MA + OA.sav", "data/AQT_Questions+ID_aging.xlsx", "data/AUT_Ocsai2_results.csv"),
+  url  = c("https://osf.io/download/mf824/", "https://osf.io/download/6b2c1e7ebe47b9820faada20/",
+           "https://osf.io/download/6b30c82c17631715c16bbed2/"),
+  md5  = c("08bd925e3076e3ca071066a8ed2b4b99", "9df4c2c9ce0854bdd10062a5dab75f10",
+           "a5689d68bb997bad8a92d1f33e7577f8"))
 # make the data folder if it does not exist yet
 dir.create("data", showWarnings = FALSE)
 # go through the files one at a time
@@ -188,7 +177,6 @@ for (i in seq_len(nrow(osf_files))) {
 ```
 
 ```{r data, cache.extra = tools::md5sum(c("data/YA + MA + OA.sav", "data/AQT_Questions+ID_aging.xlsx"))}
-# TH: this has been checked twice
 # read the participant-level file (one row per participant) and drop SPSS labels
 raz <- read_sav("data/YA + MA + OA.sav")
 raz <- zap_labels(raz)
@@ -254,21 +242,59 @@ q <- mutate(q, qid = row_number())
 c(questions = nrow(q), participants = n_distinct(q$ID))
 ```
 
-## Automated Coding of Questions
+```{r new-ocsai, cache.extra = tools::md5sum("data/AUT_Ocsai2_results.csv")}
+# the participant file has ocsai originality scores for younger and older adults only; this later file
+# has scores for all three age groups, made in the same way, so it replaces the earlier scores
+oc2 <- read.csv("data/AUT_Ocsai2_results.csv", colClasses = c(ID = "character"))
+# excel turned two ids into numbers when the file was saved; put the original ids back
+oc2$ID[oc2$ID == "6.15E+05"] <- "614741e0"
+oc2$ID[oc2$ID == "6.61E+82"] <- "66057e78"
+# keep only the people in our participant data
+oc2 <- filter(oc2, ID %in% raz$ID)
+# stop if anyone appears twice or has no new score
+stopifnot(!anyDuplicated(oc2$ID), all(raz$ID %in% oc2$ID))
+# put the new scores in the same order as the participant data
+oc2 <- oc2[match(raz$ID, oc2$ID), ]
+# stop if the number of alternative uses scored differs from the participant data
+# (AUT fluency is the average over three objects, so three times fluency is the total)
+stopifnot(all(abs(oc2$N_AUT_responses - 3 * raz$AUT_Fluency) < .01))
+# replace the earlier originality scores
+raz$AUT_Ocsai <- oc2$AUT_Ocsai2
+```
 
-## _Question Frames and Irrealis_
+```{r mad-ocsai}
+# correlation between the two AUT originality scores, over people who have both
+mad_ocsai <- cor.test(raz$AUT_Ocsai, raz$AUT_MAD)
+# number of people who have both scores
+n_mad_ocsai <- sum(!is.na(raz$AUT_Ocsai) & !is.na(raz$AUT_MAD))
+```
 
-Question frames assign words to irrealis or realis. They also allow further discrimination in relation to modal flavour. To establish the question frame, we use the 22 question phrases from @acar2023kind [Table 1] (*who, when, what, where, how, why, will, can, may, might, could, must, should, do, is, are, does, did, how many/much, would, if, have/has ever*), plus *what if*. Except in the case of irrealis, a question's frame is the first of these phrases that appears in the question. Irrealis marking often comes later in a question, as in "What would an elephant draw with this pencil?". Four frames are irrealis: *would, could, might*  and *what if* [@iatridou2000grammatical]. A question that contains *would*, *could* or *might* takes the first of these as its frame, otherwise a question that contains *what if* takes *what if*. In English, a conditional with fake-past marking almost always contains *would* or *could* and takes that frame, so the questions left with an *if* frame are indicative ("if it's closed, will we just go home?"), and *may* frames only "May I...?" requests. 
+## _AUT: Originality_  
+
+
+This is an automated originality score for each participant's alternative uses. This was produced by a fine-tuned language model, trained on human ratings [OCSAI; @organisciak2024open]. These scores were produced using the new `ocsai2-gpt` with 'weighted probabilistic scoring' found at <https://openscoring.du.edu/ocsai>, and are provided on the OSF page for @raz2026aging.
+
+## _AUT: Maximum Associative Distance_ 
+
+AUT maximum associative distance (MAD) is the semantic distance between the object (cue word) and the most distant word in each response [@yu2023mad]. This was done by assigning each word to a vectorised position in a high-dimensional semantic space using the MAD python package [@raz2025role], and then measuring the distance between words. An individual's AUT MAD is their average across the 3 items. @raz2026aging focus on AUT MAD in their analysis and these are provided for all three age groups, which we use here. The correlation between AUT MAD and AUT OCSAI in the data is *r* = `r f2(mad_ocsai$estimate)`, *p* `r fp(mad_ocsai$p.value)`, *n* = `r n_mad_ocsai`.
+
+## _AUT: Fluency_ 
+
+AUT Fluency is the number of uses per object a participant produces averaged across the 3 items.
+
+
+## Coding of Question Frames: Irrealis and Modal Flavour
+
+Question frames assign words to irrealis or realis. Table 1 shows our coding, which uses the 22 question phrases from @acar2023kind [Table 1] (*who, when, what, where, how, why, will, can, may, might, could, must, should, do, is, are, does, did, how many/much, would, if, have/has ever*, plus *what if*). Except in the case of irrealis, a question's frame is the first of these phrases that appears in the question. If a question contains an irrealis marker, it is considered irrealis.  Four frames are irrealis: *would, could, might*  and *what if* [@iatridou2000grammatical]. Irrealis markers often come after realis markers, as in "What would an elephant draw with this pencil?" A question containing *would*, *could* or *might* takes the first of these as its frame. If a question does not contain one of these, but it does contain *what if*, then it is irrealis with a *what if* frame. In English, a conditional irrealis question almost always contains *would* or *could* and takes that frame, so the questions left with an *if* frame are indicative ("if it's closed, will we just go home?"). *May* frames only "May I...?" requests. 
 
 ```{r frames}
-# TH: checked twice
 # the 22 question phrases from Acar et al. (2023, Table 1), plus "what if"
 units <- c("who", "when", "what", "where", "how", "why", "will",
            "can", "may", "might", "could", "must", "should",
            "do", "is", "are", "does", "did",
            "how many/much", "would", "if", "have/has ever", "what if")
 
-# TH: what about 'which' and 'or' -- this doesn't matter in the irrealis analysis as they are realis and are coded as such, it just an added level of word coding. 
+# 'Which' and 'or'questions don't matter in the irrealis analysis as they are realis and are coded as such, it just an added level of word coding. 
 
 # the individual words that make up the three multi-word phrases
 unit_words <- list("how many/much" = c("many", "much"),
@@ -385,15 +411,10 @@ unify_lead <- function(first, tk) {
 lead_unit <- unify_lead(lead_unit, tok)
 ```
 
-### Frame classification and irrealis
-
-Each question is also classified for the kind of possibility it invokes, its modal flavour, based on a linguistic classification system from @palmer2001mood. The rules are stated in Table 1 (full details are in Supplementary Materials S1). The flavours describe what irrealis and realis questions are about. The modal flavour classification is useful for understanding the range of question frames that contribute to irrealis and realis.
-
-A question is _irrealis_ if it contains *would*, *could*, *might* or *what if*, and _realis_ otherwise. *Would*, *could* and *might* are the fake-past forms of the English modals, and *what if* introduces a supposition. The rule therefore covers questions that are hypothetical or counterfactual ("what would be or would have been"), epistemically open ("what could be"), or ask what *could* be done, including possible ability ("Could I use it to blow my nose"). This combines two senses of *could* that are sometimes separated for statements [@palmer2001mood] but that are often indeterminate in questions [@coates1983semantics]. We consider irrealis as a form of communicating uncertainty, or modal remoteness, implying scope for possibility. Thus, our operationalization of irrealis in question asking combines the @vonprince2022irrealis classification of irrealis as a divergence from the past (counterfactual) or occurring in the future with the classification of irrealis as referring to remote or uncertain possibility, i.e., subjunctive mood [@iatridou2000grammatical; @vonfintel2023prolegomena]. We distinguish 'can' from 'could' and 'will' from 'would', with the latter words communicating additional uncertainty and therefore irrealis. Comparing sentences like "can it fly" with "could it fly" and "will it fly" with "would it fly" helps to identify the distinction. The can/will questions arguably ask about what is the state of the world, unconditionally or with limited intervention, whereas the could/would questions ask about possible states of the world, which are conditional (subjunctive) or allow for intervention. 
+Each question is also classified for its modal flavour, the kind of possibility it invokes, based on the linguistic classification system from @palmer2001mood. The rules are stated in Table 2. The flavours provide additional insight into the categorization of irrealis and realis questions and are useful for understanding the range of question frames they contribute to.
 
 
 ```{r flavour-coder, results = "asis"}
-#TH -- checked again
 
 # The RULE BASED QUESTION CODER
 
@@ -494,7 +515,6 @@ n_broad_only <- sum(qc$irr_broad == 1 & qc$irrealis == 0)
 ```
 
 ```{r table-flavours, results = "asis"}
-#TH -- checked twice
 
 # the coding rules, in the order they are applied: a question takes the first row it matches
 flav_rules <- tribble(
@@ -537,7 +557,7 @@ frame_examples <- c("is" = "Is a pencil recyclable?",
                     "will" = "will it fly?",
                     "would" = "Would it make a good flag?",
                     "when" = "When will it die",
-                    "could" = "Could I use it to blow my nose",
+                    "could" = "Is there a way we could make a never ending pencil?",
                     "have/has ever" = "Has anyone ever killed someone using a pencil?",
                     "did" = "Did someone lose it?",
                     "should" = "Should I eat it?",
@@ -592,78 +612,74 @@ stopifnot(all(irr_by_words == (qc$irrealis == 1)))
 # number of irrealis questions and the number of people who ask at least one, for the text
 n_irr_q <- sum(qc$irrealis)
 n_irr_people <- n_distinct(qc$ID[qc$irrealis == 1])
-
-# single spacing, so that Table 1 fits on one page
-cat("\\begingroup\\def\\baselinestretch{1}\\selectfont\n")
-# print Table 1
-papaja::apa_table(save_tab(tab_flav, "tab_flav"), caption = "Modal flavour of the questions indicating its kind of possibility or necessity.",
-                  align = c("p{2.3cm}", "p{3cm}", "p{7.4cm}", "p{3.7cm}", "p{2.1cm}", "p{1.3cm}"),
-                  font_size = "small", landscape = TRUE)
-# back to the document's spacing
-cat("\\endgroup\n")
 ```
 
+
+
 ```{r table-frames, results = "asis"}
-#TH checked twice
-# single spacing, so that Table 2 fits on one page
+# single spacing, so that Table 1 fits on one page
 cat("\\begingroup\\def\\baselinestretch{1}\\selectfont\n")
 # print Table 2
-papaja::apa_table(save_tab(tab_frames, "tab_frames"), caption = "The 23 question frames from most to least frequent. Irrealis frames are the four that make a question irrealis.",
+papaja::apa_table(save_tab(tab_frames, "tab_frames"), caption = "The 23 question frames ordered by frequency.",
                   align = c("p{2.4cm}", "p{1.4cm}", "r", "r", "p{6cm}"),
                   font_size = "small")
 # back to the document's spacing
 cat("\\endgroup\n")
 ```
 
-Table 1 shows the modal flavours and the share of each across all questions. Table 2 shows the question frames based on word choice. A question takes the first row of Table 1 that it matches, so "Would it make a good flag?" is hypothetical. A *could* without *if* is coded as remote possibility, whether it asks what something could do ("Could I use it to blow my nose") or what could be true ("could pencils be made with something other than lead?"). In all, `r n_irr_q` questions (`r f2(100 * n_irr_q / n_q, 1)`%) from `r n_irr_people` people are irrealis, and they make up the hypothetical and remote-possibility questions. 
+```{r table-flavours2, results = "asis"}
+# single spacing, so that Table 2 fits on one page
+cat("\\begingroup\\def\\baselinestretch{1}\\selectfont\n")
+# print Table 2
+papaja::apa_table(save_tab(tab_flav, "tab_flav"), caption = "Subcategorization of question frames by modal flavour.",
+                  align = c("p{2.3cm}", "p{3cm}", "p{7.4cm}", "p{3.7cm}", "p{2.1cm}", "p{1.3cm}"),
+                  font_size = "small", landscape = TRUE)
+# back to the document's spacing
+cat("\\endgroup\n")
+```
 
-Because of the nature of English, which allows hypotheticals to be expressed in other ways (e.g., "Pretend it's a flute"), this coding is imperfect. We take this up further in the Discussion and Supplementary Materials. Supplementary S4 and S5 explore alternative codings and demonstrate that the effects presented are largely robust to various codings. An example of unedited questions from the data are presented in Table S1. In all, `r sum(is.na(qc$lead))` questions (`r f2(100 * mean(is.na(qc$lead)), 1)`%) have no frame. This leaves `r sum(!is.na(qc$lead))` frame choices from `r n_distinct(qc$ID[!is.na(qc$lead)])` people, which are used in the  choice models.
+
+A question takes the first row of Table 2 that it matches, so "Would it make a good flag?" is hypothetical. A *could* without *if* is coded as remote possibility, whether it asks what something could do ("Could I use it to blow my nose") or what could be true ("could pencils be made with something other than lead?"). In all, `r n_irr_q` questions (`r f2(100 * n_irr_q / n_q, 1)`%) from `r n_irr_people` people are irrealis, and they make up the hypothetical and remote-possibility questions. 
+
+*Would*, *could* and *might* are the fake-past forms of the English modals *will*, *can*, and *may*. *What if* introduces a supposition. The rule therefore covers questions that are hypothetical or counterfactual ("what would be or would have been"), epistemically open ("what could be"), or ask what *could* be done, including possible ability ("Could I use it to blow my nose"). This combines two senses of *could* that are sometimes separated for statements [@palmer2001mood] but that are often indeterminate in questions [@coates1983semantics]. By our coding, we consider irrealis as a way of communicating uncertainty, implying scope for possibility, and deviations from the past or likely future outcomes. Thus, our operationalization of irrealis combines the @vonprince2022irrealis classification of irrealis as a divergence from the past (counterfactual) or occurring in the future with the classification of irrealis as referring to remote or uncertain possibility, e.g., subjunctive mood [@iatridou2000grammatical; @vonfintel2023prolegomena]. We distinguish 'can' from 'could' and 'will' from 'would', with the latter words communicating additional uncertainty and therefore irrealis. Comparing sentences like "can it fly" with "could it fly" and "will it fly" with "would it fly" helps to identify the distinction. The can/will questions arguably ask about what is the state of the world, unconditionally or with limited intervention, whereas the could/would questions ask about possible states of the world, which are conditional or allow for intervention. 
+
+Because of the nature of English, which allows hypotheticals to be expressed in other ways (e.g., "Pretend it's a flute"), this coding is imperfect. We take this up further in the Discussion and Supplementary Materials. Supplementary S1 describes our coding in more detail and Supplementary S4 and S5 explore alternative codings and demonstrate that the effects presented are largely robust to various codings. Examples of unedited questions from the data are presented in Table S1. There are `r sum(is.na(qc$lead))` questions  (`r f2(100 * mean(is.na(qc$lead)), 1)`%)  that have no frame. This leaves `r sum(!is.na(qc$lead))` frame choices from `r n_distinct(qc$ID[!is.na(qc$lead)])` people, which are used in the  choice models.
 
 ## Choice models of question frames
 
-Each participant's question frames are treated as repeated choices from the `r length(units)` possible frames. We compare five models of how frames are chosen using AIC [@hills2025behavioral], which controls for model complexity. Each model assigns a probability to each question frame, $P(w)$. AIC is then used to choose the model that assigns probabilities that best match the observed choices, accounting for the number of parameters in the model. The five models are as follows
+The basic premise of our modelling approach is that a question is formed by first choosing a question frame, and then finding words that fit that frame. We model only the first part of this---the choice of question frame. Each participant's question frames are treated as repeated choices from the `r length(units)` possible question frames. We compare six models of how frames are chosen using AIC [@hills2025behavioral], which controls for model complexity. Each model assigns a probability to each question frame, $P(w)$. AIC is then used to choose the model that assigns probabilities that best match the observed choices, accounting for the number of parameters in the model. The six models are as follows:
 
 **_M0, random:_** Every question frame is equally likely: $P(w) = 1/`r length(units)`$. Parameters: 0. 
 
-**_Frequency matching:_** Frames are chosen in proportion to frame frequency: $P(w) \propto f_w$. Frame frequency, $f_w$, is computed in two ways, described below. Parameters: 0.
+**_Frequency matching:_** Question frames are chosen in proportion to frame frequency: $P(w) \propto f_w$. Frame frequency, $f_w$, is computed in two ways, described below. Parameters: 0.
 
-**_Common $\tau$:_** $P(w) \propto f_w^{1/\tau}$, with one temperature $\tau$ shared by everyone. Higher values of $\tau$ flatten the probability distribution, making less probably question frames more likely. Parameters: 1.
+**_Common $\tau$:_** $P(w) \propto f_w^{1/\tau}$, with one temperature $\tau$ shared by everyone. Higher values of $\tau$ flatten the probability distribution, making less probable question frames more likely. Parameters: 1.
 
-**_M1, individual differences in $\tau$:_** $P_i(w) \propto f_w^{1/\tau_i}$, with each person's $\log \tau_i \sim N(\mu, \sigma)$, so that $\tau_i$ is always positive. Parameters: 2, the mean and SD.
+**_M1, individual differences in $\tau$:_** $P_i(w) \propto f_w^{1/\tau_i}$, with each person's $\log \tau_i \sim N(\mu, \sigma)$. Log $\tau_i$ makes sure $\tau_i$ is always positive. Parameters: 2, the mean and SD.
 
-**_M2, individual differences in $\tau$ plus irrealis:_** $P_i(w) \propto \exp(\log f_w / \tau_i + \gamma_i \, \mathrm{irrealis}_w)$, with $(\log \tau_i, \gamma_i)$ drawn from a bivariate normal distribution. Parameters 5: two means, two SDs and the cross-participant correlation between $(\log \tau_i, \gamma_i)$.
+**_M1 + common $\gamma$, individual differences in $\tau$ plus a shared irrealis bias:_** $P_i(w) \propto \exp(\log f_w / \tau_i + \gamma \, \mathrm{irrealis}_w)$, with $\log \tau_i \sim N(\mu, \sigma)$ as in M1 and a single $\gamma$ for all participants. Parameters: 3, the mean and SD of $\log \tau_i$, and $\gamma$.
 
-Across models, $\tau$ is the temperature of a Luce choice rule [@luce1959individual]. It corresponds to the reciprocal of the sensitivity parameter, $\beta = 1/\tau$. Practically speaking, $\tau = 1$ indicates that a person chooses question frames in proportion to their frequency; $\tau < 1$ focuses choice on more frequent frames, making the individual more predictable; $\tau > 1$ flattens choice, raising entropy, and leading to choices of less frequent question frames. According to entropy modulation theory [@hills2025entropy], more creative people should have higher $\tau$. The irrealis $\gamma$ is a person's bias toward the four irrealis frames beyond the contribution of $\tau$. Individuals with higher $\gamma$ are more likely to choose questions that are irrealis.
+**_M2, individual differences in $\tau$ plus individual differences in $\gamma$:_** $P_i(w) \propto \exp(\log f_w / \tau_i + \gamma_i \, \mathrm{irrealis}_w)$, with $(\log \tau_i, \gamma_i)$ drawn from a bivariate normal distribution. Parameters: 5, two means, two SDs and the cross-participant correlation between $(\log \tau_i, \gamma_i)$.
+
+Across models, $\tau$ is the temperature of a Luce choice rule [@luce1959individual]. It corresponds to the reciprocal of the sensitivity parameter, $\beta = 1/\tau$. Practically speaking, $\tau = 1$ indicates that a person chooses question frames in proportion to their frequency; $\tau < 1$ focuses choice on more frequent frames, making the individual more predictable; $\tau > 1$ flattens choice, leading to choices of less frequent question frames. According to entropy modulation theory [@hills2025entropy], more creative people should have higher $\tau$. The irrealis $\gamma$ is a person's bias toward the four irrealis frames beyond the contribution of $\tau$. Individuals with higher $\gamma$ are more likely to choose questions that are irrealis.
 
 ## Frame frequency 
 
 The likelihood of choosing a question frame is derived from its frequency, $f_w$, following evidence that memory tends to reflect the frequency with which information is encountered in the environment [@anderson1991reflections]. We derive this frequency in two ways:  
 
-**_Population base rate:_** The frequency of each question frame is computed from the other participants, using a leave-one-out approach, with 0.5 added to each frame. This is the frequency with which questions frames are produced across the other participants. 
+**_Population base rate:_** The frequency of each question frame is computed from the other participants, using a leave-one-out approach, with 0.5 added to each frame. This is the frequency with which question frames are produced across the other participants. 
 
 **_SUBTLEX-US:_** This is based on a large subtitle corpus produced by @brysbaert2009moving, which we use to represent a natural language corpus. We take the count of each question frame in the corpus as the frequency of that frame.
 
 The log of frequency is used in all computations. For the multi-word frames the log frequency is averaged over the words they include.
 
-**Estimation.** Model parameters are fitted using the maximum marginal likelihood. This fits the population parameters for M1 and M2. Each person's parameters are integrated out, weighted according to the population distribution, with Gauss–Hermite quadrature, and each person's $\tau$ and $\gamma$ are then estimated as posterior means (empirical Bayes). Partial pooling is needed because people asked only about 20 questions each. Details are in Supplementary S2, and model recovery simulations of how well $\tau$ and $\gamma$ can be recovered from data of this size are in Supplementary S3. 
+**Estimation.** Model parameters are fitted using the maximum marginal likelihood. This fits the population parameters for M1 and M2. Each person's parameters are integrated out, weighted according to the population distribution, with Gauss–Hermite quadrature, and each person's $\tau$ and $\gamma$ are then estimated as posterior means (empirical Bayes). Population pooling is needed because data is limited per person and population pooling increases accuracy. Details are in Supplementary S2, and model recovery simulations of how well $\tau$ and $\gamma$ can be recovered from data of this size are in Supplementary S3. 
 
 ```{r choice-data}
-#TH: checked twice
 # keep questions that have a lead frame
 ql <- filter(qc, !is.na(lead))
 # let's check the NA questions
 qna <- filter(qc, is.na(lead)) # 544 questions (514 after fixes below)
-# TH: what about the word 'which'
-# TH: whats  --> what is # i fixed this above
-# TH: Whatâ€™s --> what is # fixed above
-# TH: was --> passed of is
-# TH: "was it ..."
-# TH: has   ... has it travelled much
-# TH: have / have you
-# TH: there are some 'or' questions, like "pillow or not pillow", "lead or graphite"
-# TH: which ... which country made the first
-# TH: shall ... shall i ...
-# TH: ever  ... ever have a yellow one?
 
 # leaves 5864 questions
 # count each person's uses of each frame (long format)
@@ -719,7 +735,6 @@ c(people = nrow(N), frame_choices = sum(N), no_frame = sum(is.na(qc$lead)))
 ```
 
 ```{r choice-functions}
-#TH checked
 # Gauss-Hermite nodes z and weights w for averaging over a standard normal
 # parameters:
 #   n = number of quadrature nodes (more nodes = more accurate average, slower)
@@ -838,6 +853,29 @@ m1_fit <- function(N, X, gh = gh_normal(30)) {
   se_mu <- sqrt(solve(o$hessian)[1, 1])
   list(mu = mu, sigma = s, se_mu = se_mu, logLik = -o$value, k = 2,
        tau = post_mean(L, gh$w, tau))
+}
+
+# M1 plus one irrealis bias (gamma) shared by everyone: negative marginal log-likelihood
+# parameters:
+#   par = vector of 3 numbers: mean of log tau, log of the sd of log tau, and the shared gamma
+#   N, X, gh = as in m1_nll
+#   irr = 0/1 vector marking the irrealis frames
+m1g_nll <- function(par, N, X, irr, gh) {
+  # tau value at each quadrature node
+  tau <- exp(par[1] + exp(par[2]) * gh$z)
+  # irrealis indicator repeated for every person
+  IRR <- matrix(irr, nrow(N), ncol(N), byrow = TRUE)
+  # people x nodes log-likelihoods, with the same gamma added to the irrealis frames for everyone
+  L <- sapply(tau, function(t) ll_people(N, X / t + par[3] * IRR))
+  # minus the sum over people of the log marginal likelihood
+  -sum(log_mean_lik(L, gh$w))
+}
+
+# M1 plus a shared gamma: fit and return the population estimates
+m1g_fit <- function(N, X, irr, gh = gh_normal(30)) {
+  # minimise from mean log tau = 0, sd = 0.5 and gamma = 0
+  o <- optim(c(0, log(.5), 0), m1g_nll, N = N, X = X, irr = irr, gh = gh, method = "BFGS")
+  list(mu = o$par[1], sigma = exp(o$par[2]), gamma = o$par[3], logLik = -o$value, k = 3)
 }
 
 # M2: convert the 5 unconstrained parameters into means, SDs, correlation and Cholesky factor
@@ -991,27 +1029,42 @@ fit_all <- function(N, X, irr) {
   cm <- fit_common(N, X)
   # individual tau
   f1 <- m1_fit(N, X)
+  # individual tau and one gamma shared by everyone
+  f1g <- m1g_fit(N, X, irr)
   # individual tau and gamma
   f2_ <- m2_fit(N, X, irr)
   # log-likelihoods and numbers of parameters
   tab <- tibble(model = c("M0 random", "Frequency matching", "Common tau",
-                          "M1 individual tau", "M2 tau + gamma"),
-                logLik = c(fx["random"], fx["matching"], cm$logLik, f1$logLik, f2_$logLik),
-                k = c(0, 0, 1, 2, 5))
+                          "M1 individual tau", "M1 + common gamma", "M2 tau + gamma"),
+                logLik = c(fx["random"], fx["matching"], cm$logLik, f1$logLik, f1g$logLik, f2_$logLik),
+                k = c(0, 0, 1, 2, 3, 5))
   # AIC = -2 logLik + 2k
   tab <- mutate(tab, AIC = -2 * logLik + 2 * k, dAIC = AIC - min(AIC))
-  list(table = tab, common = cm, m1 = f1, m2 = f2_)
+  list(table = tab, common = cm, m1 = f1, m1g = f1g, m2 = f2_)
 }
 ```
 
 ## Statistical analysis
 
-**Question level (Results 1).** We modelled complexity using linear mixed effects models [`lme4`; @bates2015lme4], with random intercepts for participant and prompt object (e.g., pencil) and question length (log number of words) as a covariate. We statistically evaluated terms in the model using likelihood-ratio tests (LRTs), which compared nested models with and without terms (e.g., modal flavour, irrealis, and log question length), which follows a chi-squared distribution. Contrasts between modal flavours used Wald *z* tests.
+**Question level.** We modelled complexity using linear mixed effects models [`lme4`; @bates2015lme4], with random intercepts for participant and prompt object (e.g., pencil) and question length (log number of words) as a covariate. We statistically evaluated terms in the model using likelihood-ratio tests (LRTs), which compared nested models with and without terms (e.g., modal flavour, irrealis, and log question length), and follow a chi-squared distribution. Contrasts between modal flavours used Wald *z* tests.
 
-**Person level (Results 2–4).** Predictors were each person's proportion of questions in each flavour, the proportion of irrealis questions, and the person estimates of $\tau$ and $\gamma$. Outcomes were AQT Complexity, AUT originality, AUT maximum associative distance (MAD) and AUT fluency. Pearson correlations use all available participants. Regressions are on standardised variables, controlling for AQT fluency, age and education. Originality analyses therefore cover younger and older adults only. Most people asked no irrealis questions, so irrealis proportion is strongly skewed. Where this matters we also report the rank of the proportion (Results 2). Standardised regression coefficients are written $\beta$ (not to be confused with the inverse temperature $1/\tau$). Indirect effects through AQT complexity were estimated with 5,000 bootstrap resamples.
+
+```{r sample-sizes}
+# participant data for everyone who asked a question
+ppl <- filter(raz, ID %in% qc$ID)
+# who has an originality score, whose age is recorded, and who has at least one frame choice
+has_o <- !is.na(ppl$AUT_Ocsai)
+has_a <- !is.na(ppl$Age)
+has_f <- ppl$ID %in% ids
+# number of people available for each analysis
+n_ppl <- c(asked = nrow(ppl), orig = sum(has_o), orig_age = sum(has_o & has_a), frame = sum(has_f),
+           frame_age = sum(has_f & has_a), frame_orig_age = sum(has_f & has_o & has_a))
+```
+
+
+**Person level.** For predictors, we use each person's proportion of questions in each flavour, the proportion of irrealis questions, and each individual's fit $\tau$ and $\gamma$ parameters. Outcomes were AQT Complexity, AUT originality, AUT maximum associative distance (MAD), and AUT fluency. For each analysis, we use all available participants as follows:   `r n_ppl["asked"]` people asked questions and have an originality score; `r n_ppl["orig_age"]` of those also have a recorded age (Results 2). `r n_ppl["frame"]` people have at least one frame choice; `r n_ppl["frame_age"]` of those also have a recorded age (Results 4). `r n_ppl["frame_orig_age"]` have an originality score, a recorded age and frame choices (Results 3 and 4). All regressions are on standardised variables, controlling for AQT fluency, age and education. Most people asked no irrealis questions, so irrealis proportion is strongly skewed. Where this matters we also report the rank of the proportion. Standardised regression coefficients are written $\beta$. 
 
 ```{r person-data}
-#TH checked
 # person-level proportions of each flavour and of irrealis questions
 pflav <- qc %>%
   # within each person
@@ -1037,14 +1090,7 @@ ps <- pflav %>%
   # add AUT, AQT and demographic variables
   inner_join(raz, by = "ID")
 
-#TH: check if irrealis is correlated with other features of AQT and AUT
-# cor.test(ps$prop_irrealis, ps$AQT_MAD)
-# cor.test(ps$prop_irrealis, ps$AUT_Ocsai)
-# cor.test(ps$prop_irrealis, ps$AQT_Complexity)
-# cor.test(ps$prop_irrealis, ps$AUT_MAD)
-
 # covariates used in every person-level regression
-# TH: here are the covariates
 ctrl <- c("AQT_Fluency", "Age", "Education")
 # fit a standardised regression of `outcome` on `preds` plus covariates, using data d
 std_reg <- function(d, outcome, preds) {
@@ -1067,10 +1113,9 @@ std_reg <- function(d, outcome, preds) {
 
 ## 1. Modal flavour and irrealis predict question complexity 
 
-If question complexity reflects a departure from the known to the unknown, it should rise with the measure of possibility, as indicated by modal distance. Non-modal questions should therefore be the least complex. Dynamic *can*, deontic and future questions should be in between, because they refer more closely to the actual object. Irrealis questions, classified as remote-possibility and hypothetical questions, should be the most complex. Here we ask four questions: 1) does modal flavour predict question complexity?  2) Is irrealis more complex than realis? 3) Is the fake past (can vs could, will vs would) predictive of complexity? And 4) does modal flavour predict beyond Acar et al.'s 'possibility'?
+If question complexity reflects a departure from the known to the possible, it should rise with the measure of possibility, as indicated by modal distance. Non-modal questions should therefore be the least complex. Dynamic *can*, deontic and future questions should be in between, because they refer more closely to the world as given. Irrealis questions, classified as remote-possibility and hypothetical questions, should be the most complex. Here we ask four questions: 1) does modal flavour predict question complexity?  2) Is irrealis more complex than realis? 3) Is the fake past (can vs could, will vs would) predictive of complexity? And 4) does modal flavour predict beyond Acar et al.'s 'possibility'?
 
 ```{r r1-models}
-#TH: checked
 # complexity on modal flavour, controlling for question length
 r1_flav <- lmer(complexity_bloom ~ flavour + log(n_tokens) +
                   (1 | ID) + (1 | prompt_object),
@@ -1131,13 +1176,11 @@ flav_tab <- mutate(flav_tab, mood = ifelse(flavour %in% irr_flavours,
 knitr::kable(flav_tab, digits = 3)
 
 
-#TH: to compare some indicative conditionals with hypotheticals
  # qc %>% filter(flavour %in% c("hypothetical", "indicative conditional")) %>%
  #  group_by(flavour) %>% slice_sample(n = 5) %>% select(flavour, question)
 ```
 
 ```{r r1-contrasts}
-#TH: checked
 
 # Wald contrast between two flavour coefficients (a minus b)
 contrast <- function(a, b) {
@@ -1173,8 +1216,8 @@ lrt_poss <- anova(r1_base, r1_poss)
 knitr::kable(summary(r1_poss_irr)$coefficients, digits = 3)
 ```
 
-```{r r1-fig, fig.height=5, fig.width=10, fig.cap = "The role of irrealis in predicting question complexity. (A) Question complexity by modal flavour. Points are mixed-model estimates relative to non-modal questions, controlling for question length. (B) Irrealis versus realis questions. Bars are mixed-model estimates of mean complexity for realis and irrealis questions, not adjusted for question length (see text for the length-controlled comparison). Error bars are 95\\% confidence intervals."}
-#TH checked
+
+```{r r1-fig, fig.height=5, fig.width=10, fig.cap = "The role of irrealis in predicting question complexity. (A) Question complexity by modal flavour. Points are mixed-model estimates relative to non-modal questions, controlling for question length. (B) Irrealis versus realis questions. Bars are mean complexity for realis and irrealis questions, without controlling for question length (see text for the length-controlled comparison). Error bars are 95\\% confidence intervals."}
 # colours for realis and irrealis
 mood_cols <- c(realis = "#6c757d", irrealis = "#d1495b")
 # order flavours by their effect
@@ -1214,40 +1257,28 @@ p1 + p2 + plot_layout(widths = c(1.6, 1)) + plot_annotation(tag_levels = "A")
 ```
 
 ```{r r1-inline, include=FALSE}
-#TH checked
 # helper: one value from the flavour table
 gf <- function(f, col) flav_tab[[col]][flav_tab$flavour == f]
 ```
 
 Modal flavour strongly predicts complexity ($\chi^2$(`r lrt_flav$Df[2]`) = `r f2(lrt_flav$Chisq[2], 1)`, *p* `r fp(lrt_flav[["Pr(>Chisq)"]][2])`; Figure 1A). With length controlled, `r if (all((flav_tab$b - 1.96 * flav_tab$se)[flav_tab$flavour != "none"] > 0)) "every modal flavour is more complex than a non-modal question (all 95% confidence intervals above zero)" else "most modal flavours are more complex than a non-modal question (see Figure 1)"`. 
 
-<!-- | Flavour | Complexity vs non-modal (Bloom points) | -->
-<!-- |---|---| -->
-<!-- | Deontic | +`r f2(gf("deontic","b"))` | -->
-<!-- | Dynamic *can* | +`r f2(gf("dynamic (can)","b"))` | -->
-<!-- | Indicative conditional | +`r f2(gf("indicative conditional","b"))` | -->
-<!-- | Remote possibility (*n* = `r gf("remote possibility","n")`) | +`r f2(gf("remote possibility","b"))` | -->
-<!-- | Future | +`r f2(gf("future","b"))` | -->
-<!-- | **Hypothetical** | **+`r f2(gf("hypothetical","b"))`** | -->
+Irrealis questions are more complex than realis questions (`r irr_ci(r1_irr_raw)`, $\chi^2$(1) = `r f2(lrt_irr_raw$Chisq[2], 1)`, *p* `r fp(lrt_irr_raw[["Pr(>Chisq)"]][2])`; Figure 1B). Irrealis questions are also longer (`r f2(len_by_irr["1"], 1)` vs `r f2(len_by_irr["0"], 1)` words on average), but with question length controlled the irrealis effect remains (`r irr_ci(r1_irr)`, $\chi^2$(1) = `r f2(lrt_irr$Chisq[2], 1)`, *p* `r fp(lrt_irr[["Pr(>Chisq)"]][2])`). Because irrealis framing tends to require more words (e.g., "if"..."then" framing to capture a supposition and its consequence), the length-controlled estimate is conservative. If the question frame comes first and then determines the question length, then controlling for length may partially control for the frame. 
 
-Irrealis questions are rated as more complex than realis questions (`r irr_ci(r1_irr_raw)`, $\chi^2$(1) = `r f2(lrt_irr_raw$Chisq[2], 1)`, *p* `r fp(lrt_irr_raw[["Pr(>Chisq)"]][2])`; Figure 1B). Irrealis questions are also longer (`r f2(len_by_irr["1"], 1)` vs `r f2(len_by_irr["0"], 1)` words on average), but with question length controlled the irrealis effect remains (`r irr_ci(r1_irr)`, $\chi^2$(1) = `r f2(lrt_irr$Chisq[2], 1)`, *p* `r fp(lrt_irr[["Pr(>Chisq)"]][2])`). Because irrealis framing itself requires more words (a supposition and its consequence), the length-controlled estimate is conservative. If the question frame determines the question length, then controlling for length may partially control for the frame. 
+The irrealis morphology also adds complexity within comparable question types. Comparing remote-possibility *could* questions with *can* questions shows the irrealis variant to be more complex  (+`r f2(fake_past$estimate[1])`, *z* = `r f2(fake_past$z[1])`, *p* `r fp(fake_past$p[1])`). Hypothetical questions (e.g., "would it fit on an elephant") are also more complex than indicative conditionals (e.g., "will it fit on an elephant") (+`r f2(fake_past$estimate[2])`, *z* = `r f2(fake_past$z[2])`, *p* `r fp(fake_past$p[2])`).
 
-The irrealis morphology also adds complexity within comparable question types. Remote-possibility questions, almost all of them *could* questions, are more complex than *can* questions (+`r f2(fake_past$estimate[1])`, *z* = `r f2(fake_past$z[1])`, *p* `r fp(fake_past$p[1])`). Hypothetical questions (e.g., "would it fit on an elephant") are also more complex than indicative conditionals (e.g., "will it fit on an elephant") (+`r f2(fake_past$estimate[2])`, *z* = `r f2(fake_past$z[2])`, *p* `r fp(fake_past$p[2])`).
+Finally, we can ask how irrealis compares with the 'possibility' questions in @acar2023kind. The 'possibility' questions contain both realis (e.g., can) and irrealis (e.g., could) frames, with irrealis representing a subset of this category. We make this comparison in several ways and each shows the 'possibility' category largely gets its predictive value because it contains irrealis questions. If we add irrealis or 'possibility' terms to a model that already controls for question length, irrealis predicts complexity about as well as the possibility category does (improvement over length alone: $\chi^2$(1) = `r f2(lrt_irr$Chisq[2], 1)` for irrealis and `r f2(lrt_poss$Chisq[2], 1)` for possibility). We can also add irrealis to a model that already contains length and 'possibility', finding that irrealis adds predictive value beyond Acar et al.'s 'possibility' category ($\chi^2$(1) = `r f2(lrt_irr_beyond_poss$Chisq[2], 1)`, *p* `r fp(lrt_irr_beyond_poss[["Pr(>Chisq)"]][2])`). In the combined model, an irrealis question adds `r f2(fixef(r1_poss_irr)["irrealis"])` points on top of the `r f2(fixef(r1_poss_irr)["acar_poss"])` points for containing any possibility word. Thus, the strength of @acar2023kind's 'possibility' category in predicting complexity comes largely from its containing irrealis frames.
 
-Finally, we can ask how irrealis compares with the 'possibility' questions in @acar2023kind. The 'possibility' questions contain both realis (e.g., can) and irrealis (e.g., could) frames, with irrealis representing a subset of this category. We make this comparison in several ways and each shows the 'possibility' category largely gets its predictive value because it contains irrealis questions. If we add irrealis or 'possibility' terms to a model that already controls for question length, irrealis predicts complexity about as well as the possibility category does (improvement over length alone: $\chi^2$(1) = `r f2(lrt_irr$Chisq[2], 1)` for irrealis and `r f2(lrt_poss$Chisq[2], 1)` for possibility). We can also add irrealis to a model that already contains length and 'possibility', finding that irrealis adds predictive value beyond Acar et al.'s 'possibility' category ($\chi^2$(1) = `r f2(lrt_irr_beyond_poss$Chisq[2], 1)`, *p* `r fp(lrt_irr_beyond_poss[["Pr(>Chisq)"]][2])`). In the combined model, an irrealis question scores `r f2(fixef(r1_poss_irr)["irrealis"])` points higher on top of the `r f2(fixef(r1_poss_irr)["acar_poss"])` points for containing any possibility word. Thus, the strength of the possibility category in predicting complexity comes largely from its containing irrealis frames, and irrealis taken alone increases the predictive value substantially. 
-
-In summary, complexity largely follows the grammar of possibility indicated by irrealis framing. Modal questions are more complex than non-modal questions, and, within the modal category, hypothetical subjunctive questions are the most complex. Irrealis also helps explain the predictive power of @acar2023kind's 'possibility' category. Together, the relationship suggests that irrealis may carry a cognitively important contribution to question asking. In the next section we ask if this also contributes to creativity.
+In summary, complexity largely follows the grammar of possibility indicated by irrealis framing. Modal questions are more complex than non-modal questions, and, within the modal category, hypothetical questions are the most complex. Irrealis also helps explain the predictive power of @acar2023kind's 'possibility' category. Together, the relationship suggests that irrealis may carry a cognitively important contribution to question asking. In the next section we ask if this also contributes to creativity.
 
 ## 2. Irrealis predicts AUT originality
 
 If irrealis framing reflects a general ability to step beyond the 'given', then it may also be important to generating alternative uses. People who use irrealis more in the AQT may therefore produce more original uses in the AUT. This is because generating an alternative use, beyond what can be recalled from memory, requires imagining a non-actual use of an object. 
 
 ```{r r2-cor, results = "asis"}
-#TH checked
 # predictors: irrealis proportion and each flavour's proportion
 r2_preds <- c("prop_irrealis", flav_levels)
 # outcomes
-# TH: this lacks AQT_MAD and also lacks tau from the entropy below, though it would be nice to know if tau correlates with AQT_MAD and/or AUT_MAD, as this suggests a more systematic role for tau
 r2_outs <- c("AUT_Ocsai", "AUT_MAD", "AUT_Fluency", "AQT_Complexity")
 # every predictor x outcome pair
 r2_cor <- expand_grid(predictor = r2_preds, outcome = r2_outs)
@@ -1266,7 +1297,6 @@ r2_cor <- bind_cols(r2_cor, map2_dfr(r2_cor$predictor, r2_cor$outcome, cor_pair)
 ```
 
 ```{r r2-reg}
-#TH checked
 # irrealis proportion with covariates, for each AUT outcome
 r2_reg1 <- map_dfr(r2_outs[1:3], ~ std_reg(ps, .x, "prop_irrealis"))
 # the same with AQT complexity added
@@ -1285,7 +1315,7 @@ r2_rank <- std_reg(ps, "AUT_Ocsai", c("irr_rank", "AQT_Complexity"))
 
 # complete cases for the indirect-effect bootstrap
 ps_ind <- drop_na(ps, AUT_Ocsai, AQT_Complexity, prop_irrealis, all_of(ctrl))
-#TH: middle-age doesn't have OCSAI values
+# all three age groups have OCSAI values
 # one bootstrap estimate of the indirect effect a x b
 boot_once <- function() {
   # resample people with replacement
@@ -1311,7 +1341,6 @@ ind
 ```
 
 ```{r r2-fig, fig.height=4.8, fig.cap = "The relationship between irrealis question framing and AUT performance. A: AUT originality (OCSAI) as predicted by the number of irrealis questions a person asked; grey and red dots are people who ask realis or irrealis questions, respectively; black points and bars are group means with 95\\% confidence intervals. B: Standardised effects of irrealis proportion on each AUT measure, with and without AQT complexity in the model. AUT MAD is maximum associative distance, and AUT fluency is the count of AUT productions."}
-#TH checked
 # left: aut originality by number of irrealis questions asked (0, 1, 2, 3 or more)
 # people with an originality score, grouped by their number of irrealis questions
 d2a <- ps %>%
@@ -1350,7 +1379,6 @@ pa + pb + plot_annotation(tag_levels = "A")
 ```
 
 ```{r r2-inline, include=FALSE}
-#TH: checked 
 # helper: one correlation
 gr <- function(pv, o, col) r2_cor[[col]][r2_cor$predictor == pv & r2_cor$outcome == o]
 # helper: one regression coefficient
@@ -1362,24 +1390,25 @@ gb <- function(o, m, tm, col) {
 ```
 
 
-Figure 2 shows the relationship between irrealis questions and AUT performance. The proportion of questions an individual produces that are irrealis correlates positively with the originality of their productions in the alternative uses task (*r* = `r f2(gr("prop_irrealis","AUT_Ocsai","r"))`, 95% CI [`r f2(gr("prop_irrealis","AUT_Ocsai","lo"))`, `r f2(gr("prop_irrealis","AUT_Ocsai","hi"))`], *p* `r fp(gr("prop_irrealis","AUT_Ocsai","p"))`). This is true even if we control for the covariates of age, education, and AQT fluency ($\beta$ = `r f2(gb("AUT_Ocsai","irrealis + covariates","prop_irrealis","estimate"))`, *p* `r fp(gb("AUT_Ocsai","irrealis + covariates","prop_irrealis","p.value"))`, *n* = `r gb("AUT_Ocsai","irrealis + covariates","prop_irrealis","n")`). Most of this comes from hypothetical questions, which are mostly *would* questions (*r* = `r f2(gr("hypothetical","AUT_Ocsai","r"))`, *p* `r fp(gr("hypothetical","AUT_Ocsai","p"))`); remote-possibility questions, which are mostly *could* questions, show a weaker link (*r* = `r f2(gr("remote possibility","AUT_Ocsai","r"))`, *p* `r fp(gr("remote possibility","AUT_Ocsai","p"))`). The proportion of *can* questions, which are realis, does not predict AUT originality  (*r* = `r f2(gr("dynamic (can)","AUT_Ocsai","r"))`). 
+
+Figure 2 shows the relationship between irrealis questions and AUT performance. The proportion of questions an individual produces that are irrealis correlates positively with the originality of their productions in the alternative uses task (*r* = `r f2(gr("prop_irrealis","AUT_Ocsai","r"))`, 95% CI [`r f2(gr("prop_irrealis","AUT_Ocsai","lo"))`, `r f2(gr("prop_irrealis","AUT_Ocsai","hi"))`], *p* `r fp(gr("prop_irrealis","AUT_Ocsai","p"))`). This is true even if we control for the covariates of age, education, and AQT fluency ($\beta$ = `r f2(gb("AUT_Ocsai","irrealis + covariates","prop_irrealis","estimate"))`, *p* `r fp(gb("AUT_Ocsai","irrealis + covariates","prop_irrealis","p.value"))`, *n* = `r gb("AUT_Ocsai","irrealis + covariates","prop_irrealis","n")`). Hypothetical questions, which are mostly *would* questions, explain a large part of this effect (*r* = `r f2(gr("hypothetical","AUT_Ocsai","r"))`, *p* `r fp(gr("hypothetical","AUT_Ocsai","p"))`); remote-possibility questions, which are mostly *could* questions, explain less (*r* = `r f2(gr("remote possibility","AUT_Ocsai","r"))`, *p* `r fp(gr("remote possibility","AUT_Ocsai","p"))`). The proportion of *can* questions, which are realis, does not predict AUT originality  (*r* = `r f2(gr("dynamic (can)","AUT_Ocsai","r"))`). 
 
 
-Figure 2B shows that if we include AQT complexity in the model alongside irrealis, the irrealis effect falls to $\beta$ = `r f2(gb("AUT_Ocsai","+ AQT complexity","prop_irrealis","estimate"))` (*p* `r fp(gb("AUT_Ocsai","+ AQT complexity","prop_irrealis","p.value"))`), while complexity remains a significant predictor ($\beta$ = `r f2(gb("AUT_Ocsai","+ AQT complexity","AQT_Complexity","estimate"))`, *p* `r fp(gb("AUT_Ocsai","+ AQT complexity","AQT_Complexity","p.value"))`). This is potentially misleading, as the data is strongly skewed: `r round(100 * mean(ps$prop_irrealis == 0))`% of people do not ask irrealis questions. A regression on the rank of the proportion predicts originality beyond complexity ($\beta$ = `r f2(r2_rank$estimate[r2_rank$term == "irr_rank"])`, *p* `r fp(r2_rank$p.value[r2_rank$term == "irr_rank"])`).
+Figure 2B shows that if we include AQT complexity in the model alongside irrealis, the irrealis effect falls to $\beta$ = `r f2(gb("AUT_Ocsai","+ AQT complexity","prop_irrealis","estimate"))` (*p* `r fp(gb("AUT_Ocsai","+ AQT complexity","prop_irrealis","p.value"))`), while complexity remains a significant predictor ($\beta$ = `r f2(gb("AUT_Ocsai","+ AQT complexity","AQT_Complexity","estimate"))`, *p* `r fp(gb("AUT_Ocsai","+ AQT complexity","AQT_Complexity","p.value"))`). The data is strongly skewed: `r round(100 * mean(ps$prop_irrealis == 0))`% of people do not ask irrealis questions. A regression on the rank of the proportion predicts originality beyond complexity ($\beta$ = `r f2(r2_rank$estimate[r2_rank$term == "irr_rank"])`, *p* `r fp(r2_rank$p.value[r2_rank$term == "irr_rank"])`).
+See Supplementary S4 and S5 for results of alternative irrealis codings.
 
-Irrealis proportion does not have a significant positive association with AUT maximum associative distance when considered along (*r* = `r f2(gr("prop_irrealis","AUT_MAD","r"))`, *p* `r fp(gr("prop_irrealis","AUT_MAD","p"))`), but the relationship is significant once age, education, and AQT fluency are included as covariates ($\beta$ = `r f2(gb("AUT_MAD","irrealis + covariates","prop_irrealis","estimate"))`, *p* `r fp(gb("AUT_MAD","irrealis + covariates","prop_irrealis","p.value"))`). Irrealis proportion is not correlated with AUT fluency (*r* = `r f2(gr("prop_irrealis","AUT_Fluency","r"))`).
+Irrealis proportion does not have a statistically significant positive association with AUT maximum associative distance (MAD) when considered alone (*r* = `r f2(gr("prop_irrealis","AUT_MAD","r"))`, *p* `r fp(gr("prop_irrealis","AUT_MAD","p"))`), but the relationship is significant once age, education, and AQT fluency are included as covariates ($\beta$ = `r f2(gb("AUT_MAD","irrealis + covariates","prop_irrealis","estimate"))`, *p* `r fp(gb("AUT_MAD","irrealis + covariates","prop_irrealis","p.value"))`). With age, education and AQT fluency as covariates, AQT complexity predicts AUT MAD ($\beta$ = `r f2(std_reg(ps,"AUT_MAD","AQT_Complexity")$estimate)`, *p* `r fp(std_reg(ps,"AUT_MAD","AQT_Complexity")$p.value)`). But when irrealis proportion and AQT complexity are entered together, with age, education and AQT fluency as covariates, neither reliably predicts AUT MAD (irrealis: $\beta$ = `r f2(gb("AUT_MAD","+ AQT complexity","prop_irrealis","estimate"))`, *p* `r fp(gb("AUT_MAD","+ AQT complexity","prop_irrealis","p.value"))`; complexity: $\beta$ = `r f2(gb("AUT_MAD","+ AQT complexity","AQT_Complexity","estimate"))`, *p* `r fp(gb("AUT_MAD","+ AQT complexity","AQT_Complexity","p.value"))`). Irrealis proportion is not correlated with AUT fluency (*r* = `r f2(gr("prop_irrealis","AUT_Fluency","r"))`).
 
-In sum, irrealis framing predicts AUT originality and AUT MAD, though not AUT fluency. The ability to predict AUT originality beyond complexity depends on the statistical model. Complexity is not a model of question generation, but a measurement, and potentially combines a variety of potential cognitive underpinnings. Irrealis may be one of those underpinnings. Results 3 and 4 ask whether a model of how people choose question frames involves both entropy and irrealis, and to what extent these predict AUT.
+In sum, irrealis framing shows evidence of relationships with AUT originality and AUT MAD, though not AUT fluency. The ability to predict AUT originality beyond complexity depends on the statistical model. Comparisons with complexity are complicated by the fact that complexity is not a model of question generation, but a measurement, and potentially combines a variety of potential cognitive underpinnings. Irrealis may be one of those underpinnings. In the next two sections we develop models to address this, asking whether a model of how people choose question frames involves both entropy and irrealis, and to what extent these predict components of AUT.
 
 ## 3. An entropy model of question framing predicts AUT originality
 
-Entropy modulation theory proposes that people differ in how strongly retrieval follows the most probable options. This can be formalized using a model of question frame choice with question words chosen in proportion to their frequency in natural language. We model the likelihood of choosing a particular question frame using a softmax choice model which assigns a probability to every question frame and then modulates this probability via the temperature parameter, $\tau$. This model adapts the entropy modulation model proposed in @hills2025entropy to the present data set, allowing us to test and compare variations of the model. This allows us to ask if frequency matching is a better predictor than uniform random choice (M0), if frequency matching is improved by modulating $\tau$, and if people have individual differences in $\tau$. Then we can ask if these individual differences in $\tau$ predict complex questions and more original AUT responses?
+Entropy modulation theory proposes that more creative people produce less probable associations. This probability framing can be applied to question asking using a model of question frame choice, with question words chosen in proportion to their frequency in natural language. We model the likelihood of choosing a particular question frame using a softmax choice model which assigns a probability to every question frame and then modulates this probability via the temperature parameter, $\tau$. This model adapts the entropy modulation model proposed in @hills2025entropy to the present data set, allowing us to test and compare variations of the model. This allows us to ask if frequency matching is a better predictor than uniform random choice (M0), if frequency matching is improved by modulating $\tau$, and if people have individual differences in $\tau$. Then we can ask if these individual differences in $\tau$ predict complex questions and more original AUT responses.
 
 ```{r r3-fits, results = "asis"}
-#TH checked
-# all five models with the population base rate
+# all six models with the population base rate
 fits_br <- fit_all(N, Xbr, irr_units)
-# all five models with SUBTLEX-US frequency
+# all six models with SUBTLEX-US frequency
 fits_us <- fit_all(N, Xus, irr_units)
 # model comparison table for both sources
 r3_tab <- bind_rows(mutate(fits_br$table, source = "Base rate"),
@@ -1391,7 +1420,6 @@ r3_tab %>%
 ```
 
 ```{r r3-person}
-#TH checked
 # observed entropy (bits) of each person's frame choices
 obs_entropy <- function(r) {
   # proportions of the frames this person used
@@ -1432,8 +1460,8 @@ r3_reg <- bind_rows(std_reg(pc, "AUT_Ocsai", "tau_br"),
 knitr::kable(select(r3_reg, term, estimate, std.error, p.value, n), digits = 3)
 ```
 
+
 ```{r r3-fig, fig.height=6.3, fig.cap = "Frequency-based flattening. A: choice probabilities implied by four values of $\\tau$ (irrealis frames in red). B: each person's $\\tau$ (SUBTLEX-US) against the observed entropy of their frame choices. C: each person's $\\tau$ (SUBTLEX-US) against AUT originality."}
-#TH checked
 # log base rate of each frame, pooling everyone
 x_all <- log((tot + .5) / sum(tot + .5))
 # choice probabilities implied by four example taus
@@ -1468,7 +1496,6 @@ fa / (fb | fc) + plot_layout(heights = c(1, 1.2)) + plot_annotation(tag_levels =
 ```
 
 ```{r r3-inline, include=FALSE}
-#TH checked
 # helper: one row of the model table
 gt3 <- function(s, m, col) r3_tab[[col]][r3_tab$source == s & r3_tab$model == m]
 # helper: one tau correlation
@@ -1478,15 +1505,28 @@ gb3 <- function(b, col) r3_reg[[col]][r3_reg$term == b]
 ```
 
 
-Table \@ref(tab:r3-fits) presents the model comparison using the empirical population-base rate of question frame frequencies and the frequencies from the SUBTLEX-US corpus, providing an independent frequency distribution. The results reassuringly show that frequency-based choice explains frame choice better than uniform random choice for the empirical population base rate. The AIC for the random model (`r f2(gt3("Base rate","M0 random","AIC"), 0)`) is improved upon by frequency matching (`r f2(gt3("Base rate","Frequency matching","AIC"), 0)`), which is further improved by allowing individual differences in $\tau$ (`r f2(gt3("Base rate","M1 individual tau","AIC"), 0)`). With SUBTLEX-US we observe the same frequency-based improvement over a uniform random model (AICs are `r f2(gt3("SUBTLEX-US","M0 random","AIC"), 0)`, `r f2(gt3("SUBTLEX-US","Frequency matching","AIC"), 0)` and `r f2(gt3("SUBTLEX-US","M1 individual tau","AIC"), 0)`, respectively). As a further sanity check, a single $\tau$ shared by everyone does not improve on frequency matching when using the empirical base rates, where the shared $\tau$ is `r f2(fits_br$common$tau)`. This is expected, because the base rate is collected from the same task, though it uses a leave-one-out computation so the individual's data is not included in the frequency calculation. With SUBTLEX-US, the shared $\tau$ is `r f2(fits_us$common$tau)` and improves the fit. This might be considered a manipulation check, as the AQT requests unusual questions, and this should invoke less frequent question frames than are found in natural language. A $\tau$ value higher than one indicates a flatter, higher entropy distribution, corresponding to more "unusual" choices (Figure 3A).
+Table \@ref(tab:r3-fits) presents the model comparison using the empirical population base rate of question frame frequencies and the frequencies from the SUBTLEX-US corpus, providing an independent frequency distribution. The results reassuringly show that frequency-based choice explains frame choice better than uniform random choice for the empirical population base rate. The AIC for the random model (`r f2(gt3("Base rate","M0 random","AIC"), 0)`) is improved upon by frequency matching (`r f2(gt3("Base rate","Frequency matching","AIC"), 0)`), which is further improved by allowing individual differences in $\tau$ (`r f2(gt3("Base rate","M1 individual tau","AIC"), 0)`). With SUBTLEX-US we observe the same frequency-based improvement over a uniform random model (AICs are `r f2(gt3("SUBTLEX-US","M0 random","AIC"), 0)`, `r f2(gt3("SUBTLEX-US","Frequency matching","AIC"), 0)` and `r f2(gt3("SUBTLEX-US","M1 individual tau","AIC"), 0)`, respectively). As a further sanity check, a single $\tau$ shared by everyone does not improve on frequency matching when using the empirical base rates, where the shared $\tau$ is `r f2(fits_br$common$tau)`. This is expected, because the base rate is collected from the same task, though it uses a leave-one-out computation so the individual's data is not included in the frequency calculation. With SUBTLEX-US, the shared $\tau$ is `r f2(fits_us$common$tau)` and improves the fit. This might be considered a manipulation check, as the AQT requests unusual questions, and this should invoke less frequent question frames than are found in natural language. A $\tau$ value higher than one indicates a flatter, higher entropy distribution, corresponding to more "unusual" choices (Figure 3A).
 
-Letting $\tau$ vary between people improves the fit for both distributions (population base rate: $\Delta$AIC = `r f2(gt3("Base rate","Common tau","AIC") - gt3("Base rate","M1 individual tau","AIC"), 0)`; SUBTLEX-US: $\Delta$AIC = `r f2(gt3("SUBTLEX-US","Common tau","AIC") - gt3("SUBTLEX-US","M1 individual tau","AIC"), 0)`). Consistent with the proposal that $\tau$ measures a cognitive entropy, higher $\tau$ correlates with each individiual's observed frame entropy (base rate: *r* = `r f2(ent_br$estimate)`, *p* `r fp(ent_br$p.value)`; SUBTLEX-US: *r* = `r f2(ent_us$estimate)`, *p* `r fp(ent_us$p.value)`; Figure 3B). Here the observed entropy is computed directly from each individual's probability distribution of question frames---offering a measure of diversity within an individual. This observed entropy does not itself predict originality ($\beta$ = `r f2(r3_ent$estimate[1])`, *p* `r fp(r3_ent$p.value[1])`), and when included in a regression with $\tau$ it offers no additional predictive contribution ($\beta$ = `r f2(r3_ent_tau$estimate[r3_ent_tau$term == "entropy"])`, *p* `r fp(r3_ent_tau$p.value[r3_ent_tau$term == "entropy"])`). This may be a consequence of participants not asking enough questions to accurately capture individual entropy. In this sense, $\tau$ reflects how far a person's choices flatten the underlying frequency distribution, rather than how many different question frames that person uses.
+```{r one-frame}
+# among people who used the same frame every time (zero entropy), the one with the highest base-rate tau
+one_frame <- pc %>%
+  # number of frame choices each person made
+  mutate(n_choices = rowSums(N)[match(ID, ids)]) %>%
+  filter(entropy == 0) %>%
+  slice_max(tau_br, n = 1, with_ties = FALSE)
+```
 
-As entropy modulation theory predicts, higher $\tau$ predicts higher AUT originality. For the base rate, *r* = `r f2(gc3("tau_br","AUT_Ocsai","r"))`, *p* `r fp(gc3("tau_br","AUT_Ocsai","p"))`. This persists after including covariates of age, education, and AQT fluency, $\beta$ = `r f2(gb3("tau_br","estimate"))`, *p* `r fp(gb3("tau_br","p.value"))`. Using SUBTLEX-US shows a similar pattern: *r* = `r f2(gc3("tau_us","AUT_Ocsai","r"))`, *p* `r fp(gc3("tau_us","AUT_Ocsai","p"))`; with age, education and AQT fluency as covariates, $\beta$ = `r f2(gb3("tau_us","estimate"))`, *p* `r fp(gb3("tau_us","p.value"))`).
+
+
+Letting $\tau$ vary between people improves the fit for both distributions (population base rate: $\Delta$AIC = `r f2(gt3("Base rate","Common tau","AIC") - gt3("Base rate","M1 individual tau","AIC"), 0)`; SUBTLEX-US: $\Delta$AIC = `r f2(gt3("SUBTLEX-US","Common tau","AIC") - gt3("SUBTLEX-US","M1 individual tau","AIC"), 0)`). Consistent with the proposal that $\tau$ measures cognitive entropy, higher $\tau$ correlates with each individual's observed frame entropy (base rate: *r* = `r f2(ent_br$estimate)`, *p* `r fp(ent_br$p.value)`; SUBTLEX-US: *r* = `r f2(ent_us$estimate)`, *p* `r fp(ent_us$p.value)`; Figure 3B). The observed frame entropy is computed directly from each individual's probability distribution of question frames---offering a measure of diversity within an individual. This observed entropy also predicts originality ($\beta$ = `r f2(r3_ent$estimate[1])`, *p* `r fp(r3_ent$p.value[1])`), but when included in a regression with $\tau$ it offers no additional predictive contribution ($\beta$ = `r f2(r3_ent_tau$estimate[r3_ent_tau$term == "entropy"])`, *p* `r fp(r3_ent_tau$p.value[r3_ent_tau$term == "entropy"])`). Thus, $\tau$ reflects the extent to which a person's choices reflect a flatter probability distribution relative to the original frequency distribution, rather than how many different question frames that person uses.
+
+
+Higher $\tau$ predicts higher AUT originality. For the base rate, *r* = `r f2(gc3("tau_br","AUT_Ocsai","r"))`, *p* `r fp(gc3("tau_br","AUT_Ocsai","p"))`. This relation remains after including covariates of age, education, and AQT fluency, $\beta$ = `r f2(gb3("tau_br","estimate"))`, *p* `r fp(gb3("tau_br","p.value"))`. Using SUBTLEX-US shows a similar pattern: *r* = `r f2(gc3("tau_us","AUT_Ocsai","r"))`, *p* `r fp(gc3("tau_us","AUT_Ocsai","p"))`; with age, education and AQT fluency as covariates, $\beta$ = `r f2(gb3("tau_us","estimate"))`, *p* `r fp(gb3("tau_us","p.value"))`.
 
 For thoroughness, higher $\tau$ also predicts higher AQT complexity using the population base rate (*r* = `r f2(gc3("tau_br","AQT_Complexity","r"))`, *p* `r fp(gc3("tau_br","AQT_Complexity","p"))`)`r if (gc3("tau_us","AQT_Complexity","p") < .05) " and with SUBTLEX-US" else " but not reliably with SUBTLEX-US"` (*r* = `r f2(gc3("tau_us","AQT_Complexity","r"))`, *p* `r fp(gc3("tau_us","AQT_Complexity","p"))`). Finally, $\tau$ is not correlated with AUT fluency or AUT MAD (all |*r*| $\leq$ `r f2(max(abs(r3_cor$r[r3_cor$outcome %in% c("AUT_Fluency","AUT_MAD")])))`).
 
-In summary, people's use of question frames follows frequency, but question frames are better described by a model that includes individual differences in entropy-based flattening of the frame frequency. In addition, people whose frame choice is flatter relative to frequency, higher $\tau$, produce more original alternative uses in the alternative uses task. This is the pattern that entropy modulation theory predicts, with one qualification: $\tau$ predicts originality, but the raw entropy of a person's frame choices does not. What matters is how far choice is flattened relative to frame frequency, not how many different frames a person uses. Part of $\tau$'s link with originality may also reflect irrealis framing, which we investigate next.
+
+In summary, people's use of question frames follows frequency, but question frames are better described by a model that includes individual differences in how people use frequency (i.e., $\tau$). In addition, people whose frame choice equalises probabilities relative to frequency, higher $\tau$, produce more original alternative uses in the alternative uses task. This is the pattern that entropy modulation theory predicts. Also consistent with that prediction, a person's raw entropy predicts their originality as well. These effects are also influenced by irrealis framing, which we investigate next. 
 
 ## 4. Irrealis independently contributes to an entropy model of question framing
 
@@ -1494,7 +1534,6 @@ A high $\tau$ flattens choice across all question frames. However, if irrealis i
 
 
 ```{r r4, results = "asis"}
-#TH checked
 # person estimates from M2 for both sources
 pc <- mutate(pc,
              tau2_br = fits_br$m2$tau, gamma_br = fits_br$m2$gamma,
@@ -1540,8 +1579,7 @@ r4_reg %>%
   invisible()
 ```
 
-```{r r4-fig, fig.height=9, fig.width=10, fig.cap = "Flattening ($\\tau$) and irrealis bias ($\\gamma$). A: choice probabilities implied by Model 2 for the four values of $\\tau$ in Figure 3 ($\\tau$ = 1 is frequency matching), each with a negative and a positive irrealis bias, using the population base rate; irrealis frames are in red. B: each person's $\\tau$ and $\\gamma$ (SUBTLEX-US) against AUT originality."}
-#TH checked
+```{r r4-fig, fig.height=9, fig.width=10, fig.cap = "Flattening ($\\tau$) and irrealis bias ($\\gamma$). A: choice probabilities implied by Model 2 for the four values of $\\tau$ in Figure 3 ($\\tau$ = 1 is frequency matching), with a negative and a positive irrealis bias, using the population base rate; irrealis frames are in red. B: each person's $\\tau$ and $\\gamma$ (SUBTLEX-US) against AUT originality."}
 # example values: the four taus of figure 3, with a negative and a positive irrealis bias
 tau_ex <- c(.4, .7, 1, 2)
 gamma_ex <- c(-2, 1)
@@ -1618,13 +1656,13 @@ r4_obs <- bind_rows(
   obs_reg(c("tau_br", "irr_rank"), "obs_rank"),
   obs_reg(c("tau_br", "prop_irrealis", "p_what", "AQT_Complexity"), "obs_all"),
   obs_reg(c("tau_br", "irr_rank", "p_what", "AQT_Complexity"), "obs_rank_all"),
-  # older adults marked, because age is bimodal once middle-aged adults are absent
+  # with older adults marked
   obs_reg(c("tau_br", "prop_irrealis", "Old"), "obs_group"))
-# correlations with originality within the younger and older groups
+# correlations with originality within each of the three age groups
 r4_group <- pc %>%
   filter(!is.na(AUT_Ocsai)) %>%
-  group_by(Old) %>%
-  summarise(n = n(), tau = cor(tau_br, AUT_Ocsai), irr = cor(prop_irrealis, AUT_Ocsai))
+  group_by(Middle, Old) %>%
+  summarise(n = n(), tau = cor(tau_br, AUT_Ocsai), irr = cor(prop_irrealis, AUT_Ocsai), .groups = "drop")
 # person-estimate correlation of log tau and gamma
 r_tg <- cor(log(pc$tau2_br), pc$gamma_br)
 ```
@@ -1633,7 +1671,7 @@ r_tg <- cor(log(pc$tau2_br), pc$gamma_br)
 #th checked
 # 40 quadrature nodes for the question-level irrealis models
 gh40 <- gh_normal(40)
-# binomial models of each person's y irrealis questions out of n (Supplementary S11)
+# binomial models of each person's y irrealis questions out of n
 fit_irr <- function(y, n) {
   # people x nodes log-likelihoods for intercept a and SD s on the logit scale
   L_at <- function(a, s) sapply(a + s * gh40$z, function(e) dbinom(y, n, plogis(e), log = TRUE))
@@ -1674,6 +1712,22 @@ r4_obs <- bind_rows(
   obs_reg(c("tau_br", "irr_score"), "score"),
   obs_reg(c("tau_br", "irr_score", "p_what", "AQT_Complexity"), "score_all"),
   obs_reg(c("tau_br", "gamma_br", "irr_score"), "score_gamma"))
+```
+
+```{r r4-length}
+# does verbosity explain the results? each person's mean log question length
+pc_len <- qc %>%
+  group_by(ID) %>%
+  summarise(mean_len = mean(log(n_tokens))) %>%
+  right_join(pc, by = "ID")
+# originality on tau, gamma and question length, with age, education and aqt fluency as covariates
+r4_len <- bind_rows(
+  mutate(std_reg(pc_len, "AUT_Ocsai", c("tau2_br", "gamma_br", "mean_len")), source = "Base rate"),
+  mutate(std_reg(pc_len, "AUT_Ocsai", c("tau2_us", "gamma_us", "mean_len")), source = "SUBTLEX-US")) %>%
+  # simpler parameter names
+  mutate(term = recode(term, tau2_br = "tau", gamma_br = "gamma", tau2_us = "tau", gamma_us = "gamma"))
+# helper: one value from these regressions
+glen <- function(src, tm, col) r4_len[[col]][r4_len$source == src & r4_len$term == tm]
 ```
 
 ```{r r4-inline, include=FALSE}
@@ -1731,28 +1785,56 @@ cv_vals <- function(o, s) {
 ```
 
 
-Continuing with Table \@ref(tab:r3-fits), the inclusion of irrealis alongside entropy improves upon the entropy model alone (base rate: AIC `r f2(gt4(fits_br,"M2 tau + gamma"), 0)` vs `r f2(gt4(fits_br,"M1 individual tau"), 0)`; SUBTLEX-US: `r f2(gt4(fits_us,"M2 tau + gamma"), 0)` vs `r f2(gt4(fits_us,"M1 individual tau"), 0)`). This suggests that irrealis adds an additional component to question framing entropy. Further, $\gamma$ is reassuringly correlated with the proportion of irrealis questions (base rate *r* = `r f2(gc4("gamma_br","prop_irrealis"))`, $p < .001$) and AQT complexity (*r* = `r f2(gc4("gamma_br","AQT_Complexity"))`, $p < .001$). When $\tau$ and $\gamma$ are entered together with age, education and AQT fluency as covariates, with the population base rate both $\tau$ and $\gamma$ predict AQT complexity (`r cv_vals("AQT_Complexity","Base rate")`), and with SUBTLEX-US only $\gamma$ predicts it (`r cv_vals("AQT_Complexity","SUBTLEX-US")`; *n* = `r gcv("AQT_Complexity","Base rate","tau","n")`). With the same covariates (age, education and AQT fluency), with the population base rate neither $\tau$ or $\gamma$ predicts AUT fluency, (`r cv_vals("AUT_Fluency","Base rate")`), and similarly for SUBTLEX-US (`r cv_vals("AUT_Fluency","SUBTLEX-US")`; *n* = `r gcv("AUT_Fluency","Base rate","tau","n")`).
 
-When entered together, $\tau$ and $\gamma$ both predict higher AUT originality. For the empirical base rate, with age, education and AQT fluency as covariates: $\tau$ = `r f2(gb4("Base rate","a: tau + gamma","tau","estimate"))` (*p* `r fp(gb4("Base rate","a: tau + gamma","tau","p.value"))`), $\gamma$ = `r f2(gb4("Base rate","a: tau + gamma","gamma","estimate"))` (*p* `r fp(gb4("Base rate","a: tau + gamma","gamma","p.value"))`). The pattern is similar using SUBTLEX-US: $\tau$ = `r f2(gb4("SUBTLEX-US","a: tau + gamma","tau","estimate"))` (*p* `r fp(gb4("SUBTLEX-US","a: tau + gamma","tau","p.value"))`) and $\gamma$ = `r f2(gb4("SUBTLEX-US","a: tau + gamma","gamma","estimate"))` (*p* `r fp(gb4("SUBTLEX-US","a: tau + gamma","gamma","p.value"))`). 
+Continuing with Table \@ref(tab:r3-fits), the inclusion of irrealis alongside entropy improves upon the entropy model alone (base rate: AIC `r f2(gt4(fits_br,"M2 tau + gamma"), 0)` vs `r f2(gt4(fits_br,"M1 individual tau"), 0)`; SUBTLEX-US: `r f2(gt4(fits_us,"M2 tau + gamma"), 0)` vs `r f2(gt4(fits_us,"M1 individual tau"), 0)`). Note that this improvement is achieved via the individual differences in $\gamma$.  With the base rate, adding one common $\gamma$ to M1 does not improve the fit (AIC `r f2(gt3("Base rate","M1 + common gamma","AIC"), 0)` vs `r f2(gt3("Base rate","M1 individual tau","AIC"), 0)`), whereas M2 improves on the common-$\gamma$ model by $\Delta$AIC = `r f2(gt3("Base rate","M1 + common gamma","AIC") - gt3("Base rate","M2 tau + gamma","AIC"), 0)`. With SUBTLEX-US, a common $\gamma$ does improve the fit ($\Delta$AIC = `r f2(gt3("SUBTLEX-US","M1 individual tau","AIC") - gt3("SUBTLEX-US","M1 + common gamma","AIC"), 0)`), and M2 improves it further ($\Delta$AIC = `r f2(gt3("SUBTLEX-US","M1 + common gamma","AIC") - gt3("SUBTLEX-US","M2 tau + gamma","AIC"), 0)`). 
 
-The results suggest two separable components in how people choose question frames, and both relate to creativity. One is temperature (high $\tau$), a flattening of the probability across all question frames. The second is an irrealis component (high $\gamma$), a specific pull towards hypothetical framing. 
+These results suggest that irrealis is an individual difference that adds an additional component to question framing beyond entropy. Further, individual differences in $\gamma$ are reassuringly correlated with the proportion of irrealis questions (base rate *r* = `r f2(gc4("gamma_br","prop_irrealis"))`, $p < .001$) and AQT complexity (*r* = `r f2(gc4("gamma_br","AQT_Complexity"))`, $p < .001$). When $\tau$ and $\gamma$ are entered together with age, education and AQT fluency as covariates, with the population base rate both $\tau$ and $\gamma$ predict AQT complexity (`r cv_vals("AQT_Complexity","Base rate")`), and with SUBTLEX-US only $\gamma$ predicts it (`r cv_vals("AQT_Complexity","SUBTLEX-US")`; *n* = `r gcv("AQT_Complexity","Base rate","tau","n")`). With the same covariates (age, education and AQT fluency), with the population base rate neither $\tau$ nor $\gamma$ predicts AUT fluency (`r cv_vals("AUT_Fluency","Base rate")`), and similarly for SUBTLEX-US (`r cv_vals("AUT_Fluency","SUBTLEX-US")`; *n* = `r gcv("AUT_Fluency","Base rate","tau","n")`).
 
-The population correlation between log $\tau$ and $\gamma$ depends on the frequency source: $\rho$ = `r f2(fits_br$m2$rho)` ($p=.081$) with the population base rate, and $\rho$ = `r f2(fits_us$m2$rho)` ($p<.001$) with SUBTLEX-US. This divergence is a consequence of the frequency source. $\gamma$ describes irrealis use relative to what a person's $\tau$ already predicts and that prediction depends on how the frequency source orders the frames. Thus, $\rho$ should be interpreted cautiously at this point. 
+
+
+When entered together, $\tau$ and $\gamma$ both predict higher AUT originality. Using the population base rate, with age, education and AQT fluency as covariates, $\tau$: $\beta$ = `r f2(gb4("Base rate","a: tau + gamma","tau","estimate"))` (*p* `r fp(gb4("Base rate","a: tau + gamma","tau","p.value"))`), $\gamma$: $\beta$ = `r f2(gb4("Base rate","a: tau + gamma","gamma","estimate"))` (*p* `r fp(gb4("Base rate","a: tau + gamma","gamma","p.value"))`). The pattern is similar using SUBTLEX-US, $\tau$: $\beta$ = `r f2(gb4("SUBTLEX-US","a: tau + gamma","tau","estimate"))` (*p* `r fp(gb4("SUBTLEX-US","a: tau + gamma","tau","p.value"))`) and $\gamma$: $\beta$ = `r f2(gb4("SUBTLEX-US","a: tau + gamma","gamma","estimate"))` (*p* `r fp(gb4("SUBTLEX-US","a: tau + gamma","gamma","p.value"))`). With mean question length added to age, education and AQT fluency, base rate $\tau$: $\beta$ = `r f2(glen("Base rate","tau","estimate"))` (*p* `r fp(glen("Base rate","tau","p.value"))`), $\gamma$: $\beta$ = `r f2(glen("Base rate","gamma","estimate"))` (*p* `r fp(glen("Base rate","gamma","p.value"))`); SUBTLEX-US, $\tau$: $\beta$ = `r f2(glen("SUBTLEX-US","tau","estimate"))` (*p* `r fp(glen("SUBTLEX-US","tau","p.value"))`), $\gamma$: $\beta$ = `r f2(glen("SUBTLEX-US","gamma","estimate"))` (*p* `r fp(glen("SUBTLEX-US","gamma","p.value"))`). Thus, question length would not explain the results, except potentially for $\gamma$ with SUBTLEX-US.
+
+The evidence is weaker for $\tau$ and $\gamma$ predicting AUT MAD. With $\tau$ and $\gamma$ entered together and the same covariates (age, education and AQT fluency), $\gamma$ predicts AUT MAD using the population base rate ($\beta$ = `r f2(std_reg(pc,"AUT_MAD",c("tau2_br","gamma_br"))$estimate[2])`, *p* `r fp(std_reg(pc,"AUT_MAD",c("tau2_br","gamma_br"))$p.value[2])`) but not using SUBTLEX-US ($\beta$ = `r f2(std_reg(pc,"AUT_MAD",c("tau2_us","gamma_us"))$estimate[2])`, *p* `r fp(std_reg(pc,"AUT_MAD",c("tau2_us","gamma_us"))$p.value[2])`). $\tau$ does not predict AUT MAD with either (base rate: $\beta$ = `r f2(std_reg(pc,"AUT_MAD",c("tau2_br","gamma_br"))$estimate[1])`, *p* `r fp(std_reg(pc,"AUT_MAD",c("tau2_br","gamma_br"))$p.value[1])`; SUBTLEX-US: $\beta$ = `r f2(std_reg(pc,"AUT_MAD",c("tau2_us","gamma_us"))$estimate[1])`, *p* `r fp(std_reg(pc,"AUT_MAD",c("tau2_us","gamma_us"))$p.value[1])`).
+
+
+
+```{r r4-rho}
+# is the correlation (rho) between log tau and gamma different from zero?
+# likelihood-ratio test: model 2 against the same model with rho fixed at zero
+rho_test <- function(X, m2) {
+  # the same 35 x 35 grid as in the main fit
+  nd <- m2_nodes(gh_normal(35))
+  # negative log-likelihood of the other four parameters, with rho = 0
+  nll0 <- function(par4) m2_nll(c(par4, 0), N, X, irr_units, nd)
+  # refit, starting from the model 2 estimates
+  o <- optim(m2$par[1:4], nll0, method = "BFGS")
+  # twice the difference in log-likelihood, compared with chi-squared on 1 degree of freedom
+  chi2 <- 2 * (m2$logLik + o$value)
+  c(chi2 = chi2, p = pchisq(chi2, df = 1, lower.tail = FALSE))
+}
+# the test for each frequency source
+rho_br <- rho_test(Xbr, fits_br$m2)
+rho_us <- rho_test(Xus, fits_us$m2)
+```
+
+The population correlation between log $\tau$ and $\gamma$ depends on the frequency source: $\rho$ = `r f2(fits_br$m2$rho)` (*p* `r fp(rho_br["p"])`) with the population base rate, and $\rho$ = `r f2(fits_us$m2$rho)` (*p* `r fp(rho_us["p"])`) with SUBTLEX-US. This divergence is a consequence of the frequency source: $\gamma$ describes irrealis use relative to what a person's $\tau$ already predicts and that prediction depends on how the frequency source orders the frames, which differs between the population base rate and SUBTLEX-US. Thus, $\rho$ should be interpreted cautiously at this point.
+
+In sum, the results suggest two separable cognitive components that are shared by question asking and creativity. One is temperature (high $\tau$), which equalises probability distributions, leading to sampling of less probable question frames. The second is an irrealis component (high $\gamma$) that biases cognition towards more hypothetical or remotely possible questions.
 
 
 # Discussion
 
-How humans are able to speculate about possible worlds, beyond the world as given, remains one of the fundamental mysteries of human cognition. Indeed, research on question asking, what motivates it, and what cognitive processes produce it, has only begun to increase in the last few years. Some of this work has shown that creative questions are often rated as more complex (using Bloom's taxonomy) and that this complexity predicts creativity in other tasks [@raz2027psychology; @raz2025role; @raz2026aging; @acar2023kind]. Yet what mechanisms generate this complexity and how this is related to creativity remain an open question. The present work takes this question of shared processes as its inspiration. By combining an existing model of creative process---entropy modulation theory---with a proposal from linguistics about the role of possibility in language, we show that both entropy and irrealis effects play a role in explaining question asking and, furthermore, that they both predict creativity in an independent task. 
+Creativity is a capability we bring to bear to solve problems in original and appropriate ways. The questions we ask about those problems often help define what we consider to be acceptable solutions. Thus, questions can be considered frames that take a certain view on the world and its possibilities, constraining what we ultimately are able to see. As the Mark Twain quote at the start of this article puts succinctly, our vision is constrained by the limits of our imagination. Here we have tried to tackle the relationship between imagination, question asking, and creativity by developing a formal model that combines them. That is, by combining an existing model of the creative process---entropy modulation theory---with a proposal from linguistics about possibility in language (irrealis), we show that both entropy and irrealis effects play a role in explaining question asking and, furthermore, that they both predict creativity in an independent task.  
 
-Our results suggest that irrealis may offer a novel cognitive mechanism for creativity beyond association [@beaty2023associative]. We propose that irrealis as a cognitive concept is similar to the cognitive capacity to imagine events that have not been experienced. For humans, this has been investigated in behaviors such as mental time travel and self-projection [@Suddendorf2007ed;@buckner2007self]. This has also been observed in non-human species, in episodic future thinking, with animals demonstrating the ability to imagine pathways through space that they have never experienced [@pezzulo2014internally]. This has given rise research suggesting effortful cognitive control underpins our capacity to willfully deliberate over alternatives that have never before been experienced [@hills2019neurocognitive]. Our observation of an irrealis effect in question asking offers some potential connective tissue with this past literature and creativity. Creativity researchers have suggested the role of cognitive control in past work, and a recent proposal suggests that part of the role of control in creative thinking may be to focus attention on a "generative goal", one that is "not already held precisely in memory" [@green2024process]. Irrealis may characterize this departure. Though linguists are divided on the boundaries of irrealis as a grammatical typology, its ability to be discriminated by lexical markers across languages suggests the importance of the role of imagined possibilities in human history [@vonprince2022irrealis;@moore2022evolution]. Our work further suggests a potential cognitive reality, which may reflect a particular way of thinking about certain phenomenology, and one that is both intuitively and now empirically linked with creativity. 
+Our results suggest that irrealis may offer a novel cognitive mechanism for creativity beyond association [@beaty2023associative]. That is, we show that the ability to invoke greater possibility through the language of questions is related to creativity when considering alternative uses. But how irrealis achieves this remains an open question. For example, irrealis may simply be a set of question frames, as we propose above, that inspire more speculative thought. That would be the simplest interpretation of our model and it would represent a kind of cognitive strategy. But the usage of irrealis may also represent differences in people's abilities to internally simulate realities that deviate from past and present experiences. Humans engage in mental time travel and self-projection [@Suddendorf2007ed;@buckner2007self] and other animals demonstrate, during episodic future thinking, the ability to imagine pathways through space that they have never experienced [@pezzulo2014internally]. Research also suggests effortful cognitive control underpins this capacity to wilfully deliberate over alternatives that have never before been experienced [@hills2019neurocognitive]. Our observation of an irrealis effect in question asking offers some potential connective tissue between these literatures. Creativity researchers have suggested the role of cognitive control in past work, and a recent proposal suggests that part of the role of control in creative thinking may be to focus attention on a "generative goal", one that is "not already held precisely in memory" [@green2024process]. Irrealis may characterise this capacity to focus attention on a generative goal, a goal that no existing memory satisfies. 
 
-Invoking the hypothetical, and therefore sometimes impossible, is not without precedent in the creativity literature. In an extensive review, @wiseman2022experiencing describe a variety of studies that show how interaction with the impossible (e.g., in magic, fantasy, or virtual reality), can have positive consequences on creativity both in the real-world and in laboratory tasks such as the alternative uses task. One mechanism by which this is proposed to operate is via schema disruption. Schema represent mental models that encapsulate conceptual organizations around a particular concept. As such, schema can represent typical ways of behaving or thinking about particular phenomenology. Experience with the impossible or unlikely phenomenon is proposed to disrupt this cognitive organization in a way that can free an individual from standard ways of thinking. Our results putatively suggest that schema disruption may be a human trait that can be internally invoked to enhance creativity. Our results also offer a potential lexical intervention for helping people to ask more creative questions, by training them on irrealis question framing. 
+Invoking the hypothetical and associated possibilities---as indicated by the use of irrealis---is not without precedent in the creativity literature. In an extensive review, @wiseman2022experiencing describe a variety of studies that show how interaction with the impossible (e.g., in magic, fantasy, or virtual reality) can have positive consequences on creativity both in the real world and in laboratory tasks such as the alternative uses task. One mechanism by which this is proposed to operate is via schema disruption. Schemas represent mental models that encapsulate conceptual organizations around a particular concept. As such, schemas can represent typical ways of behaving or thinking about particular phenomena. Experience with impossible or unlikely phenomena is proposed to disrupt this cognitive organization in a way that can free an individual from standard ways of thinking. Our results putatively suggest that schema disruption may be a human trait that can be internally invoked to enhance creativity. Our results also offer a potential lexical intervention for helping people to achieve this, by training them on irrealis question framing, involving *would* and *could* questions that deviate from the actual. 
 
-We know of no prior work that has attempted to operationalize generativity in creative ideation. Our model is necessarily a first a step, as it does not explain exactly how this generativity is invoked, either by what cognitive processes or by what neural structures. The model results suggest that it is independent from cognitive controll processes that may be dedicated to entropy modulation. It is also likely to be different from processes dedicated to memory retrieval. Though brain activation studies suggest that the generation of novel ideas and the recall from memory share similar brain structures [@schacter2007remembering;@benedek2023role], additional work suggests that the generation of novel ideas also recruits new brain areas, such as the supramarginal gyrus [@benedek2018create;@benedek2014create], which may be related to language and working memory. Thus, several questions for future work include articulating cognitive processes underlying irrealis and identifying the brain structures that subserve it. Additionaly, future work should address whether cognitive control is necessary for irrealis. If irrealis could be so described, it would be further evidence that irrealis is categorically distinct as a creative and linguistic process [@vonprince2022irrealis].
+Though linguists are divided on the boundaries of irrealis as a grammatical typology, its ability to be discriminated by lexical markers across languages suggests the importance of the role of imagined possibilities  [@vonprince2022irrealis]. Indeed, imagined possibilities that deviate from what William @james1897greatmen referred to as 'treadmill routine' (p.248) are likely to be a powerful causal agent in the evolution of culture, technology, and innovation more broadly [@moore2022evolution]. Our work further suggests individual differences in irrealis, which may reflect a particular way of thinking about the world, and one that is both intuitively and now empirically linked with creativity. 
 
-Their are several limitations of the present work. One is that English offers other ways to signal irrealis beyond the words we use to code question frames. Here we use irrealis and subjunctive interchangeably, but  section S4 and S5 address alternative codings. Another approach is to study creativity in languages that have obligatory irrealis/realis marking, speakers must choose, such as Dakaaka [@vonprince2022irrealis], or languages with systematic hypothetical moods, such as the German Konjuctiv II. A second limitation is that our model work, though based on more than 6000 questions, nonetheless, focuses on only a few tasks and does not model creativity in AUT directly. Future work should attempt to develop process models for irrealis with shared parameters that can be fit across a variety of tasks. Further, such parameters can also be used to explore correlations with brain activation, helping to further isolate the brain architecture of irrealis. 
+There are several limitations of the present work. One is that English offers other ways to signal irrealis beyond the words we use to code question frames. Here our coding of irrealis is close to the subjunctive and conditional moods that use the modal auxiliaries *might*, *would*, and *could* (see the Supplementary Materials for alternatives). Another approach is to study creativity in languages that have obligatory irrealis/realis marking, where speakers must choose, such as Daakaka [@vonprince2022irrealis], or languages with more systematic hypothetical moods, such as the German Konjunktiv II [@csipak2020realis]. A second limitation is that our model work, though based on more than 6000 questions, nonetheless focuses on only a few tasks and does not model creativity in AUT directly. Future work should attempt to develop process models for irrealis with shared parameters that can be fit across a variety of tasks. Further, such parameters can also be used to explore correlations with brain activation, helping to further isolate the brain architecture of irrealis [e.g., see @benedek2018create]. 
 
-In conclusion, our work offers an operationalization of divergence from reality in the form of irrealis in question asking and shows that this divergence adds independent explanatory power to an existing model of creativity, entropy modulation theory, which together predict creativity in a second task. This provides two potential processes underlying question asking and creativity 
+In conclusion, our work offers an operationalization of divergence from reality in question asking in the form of a linguistic component termed irrealis. We also confirm a role for temperature, consistent with entropy modulation theory, and show that irrealis adds independent explanatory power in addition to temperature in predicting creativity in a second task. These two processes offer mechanisms for future investigations into how memories are accessed via associations and how they are then combined and manipulated to go beyond the world as given.  
 
 
 \newpage
@@ -1774,9 +1856,9 @@ In conclusion, our work offers an operationalization of divergence from reality 
 
 ## S1. Question coding
 
-The coding described in Table 1 and Table 2 are deterministic and based on the presence or absence of specific words, as follows: 
+The coding described in Table 1 and Table 2 is deterministic and based on the presence or absence of specific words, as follows: 
 
-**Frames.** A question's frame is its first *would*, *could* or *might* if it has one; otherwise *what if* if it contains *what if* (these are the irrealis frames); otherwise the first of the 22 @acar2023kind phrases that appear in the question. Negative contractions are mapped to their base (*couldn't* $\rightarrow$ *could*). *How* followed by *many* or *much* is the frame *how many/much*. *Have* or *has* counts as *have/has ever* only if *ever* appears later in the question.
+**Frames.** We assign frames by first identifying irrealis and then, if it does not contain an irrealis word we code for non-irrealis frames. The ordering for irrealis is the first *would*, *could* or *might*; otherwise *what if* (if the question contains any of the irrealis frames). If no irrealis frames are present, then the question frame is the first of the 22 @acar2023kind phrases that appear. Negative contractions are mapped to their base (*couldn't* $\rightarrow$ *could*). *How* followed by *many* or *much* is the frame *how many/much*. *Have* or *has* counts as *have/has ever* only if *ever* appears later in the question.
 
 * **Hypothetical:** any question with *would* or *what if*. A question with *could* or *might* is also hypothetical if it has (a) fake-past or modal morphology within 60 characters after *if* (were, had, could, was, did, would, might and some common irregular past forms), as in "if pencils could talk"; (b) contains *imagine*, *suppose* or *pretend*; or (c) a modal followed by *have* and a participle, as in "could have been".
 * **Remote possibility:** any other *could* or *might*.
@@ -1788,9 +1870,9 @@ The coding described in Table 1 and Table 2 are deterministic and based on the p
 
 The question frames also map onto the irrealis-realis distinction as follows:
 
-**Irrealis.** A question is irrealis if it pertains to more hypothetical, counterfactual, or more remote possibility. In the main text, we code this strictly as follows: A question is irrealis if it contains *would*, *could*, *might* (including *wouldn't*, *couldn't*, *mightn't*) or *what if*. Together these designate the hypothetical and remote possibility frames described above.
+**Irrealis.** A question is irrealis if it pertains to more hypothetical, counterfactual, or more remote possibility. In the main text, we code this as follows: A question is irrealis if it contains *would*, *could*, *might* (including *wouldn't*, *couldn't*, *mightn't*) or *what if*. Together these designate the hypothetical and remote possibility frames described above.
 
-**Realis.** We apply this coding to all question that are not irrealis. 
+**Realis.** We apply this coding to all questions that are not irrealis. 
 
 We provide examples below:
 
@@ -1809,27 +1891,30 @@ qc %>%
                     caption = "Randomly sampled questions from each modal flavour.")
 ```
 
-## S2. Estimation details
+## S2. Estimation details using hierarchical empirical Bayes
 
-We use hierarchical empirical Bayes to compute each individuals parameters for $\tau$ and $\gamma$. This works by estimating the population distribution, then integrating over the probability of an individual's data over the range of values for that parameter weighted by the population prior. We use a hierarchical model because per-person maximum likelihood is unstable here. A person who uses one frame for every question has $\tau \rightarrow 0$ (Supplementary S3). 
 
-**Marginal likelihood.** For M1, person $i$'s choices have likelihood $\prod_w P_i(w)^{n_{iw}}$ under their $\tau_i$. Because $\tau_i$ is unknown, the model likelihood for person $i$ averages over the population distribution of $\log \tau$: $\int \prod_w P(w \mid \tau = e^u)^{n_{iw}} \, N(u; \mu, \sigma) \, du$. This integral is approximated with 30-point Gauss--Hermite quadrature: a fixed set of $\log \tau$ values with weights that reproduce averages over a normal distribution. M2 uses a $35 \times 35$ grid over $(\log \tau, \gamma)$, with correlated values produced by the Cholesky factor of the covariance matrix. 
+We use hierarchical empirical Bayes to compute each individual's parameters for $\tau$ and $\gamma$. This works by estimating the population distribution, then integrating over the probability of an individual's data over the range of values for that parameter weighted by the population prior. We use a hierarchical model because per-person maximum likelihood is unstable here. For example, a person who uses the same frame for every question has an unstable $\tau$ (Supplementary S3). 
 
-**Optimisation.** Quadrature gives the marginal likelihood for any given set of population parameters. Population parameters are then optimized to maximise the likelihood using BFGS. 
 
-**Person estimates.** Each person's $\tau$ and $\gamma$ is the posterior mean: the average of the quadrature values weighted by the population density and the person's likelihood. This shrinks people with few or concentrated choices toward the population mean.
+**Marginal likelihood.** For M1, person $i$'s choices have likelihood $\prod_w P_i(w)^{n_{iw}}$ under their $\tau_i$. To determine $\tau_i$, the model likelihood for person $i$ averages over the population distribution of $\log \tau$: $\int \prod_w P(w \mid \tau = e^u)^{n_{iw}} \, N(u; \mu, \sigma) \, du$. This integral is approximated with 30-point Gauss--Hermite quadrature: a fixed set of $\log \tau$ values with weights that reproduce averages over a normal distribution. M2 uses a $35 \times 35$ grid over $(\log \tau, \gamma)$, with correlated values produced by the Cholesky factor of the covariance matrix. 
 
-**Limitation.** We compared this approach with several others, including a full Bayesian estimation using STAN. The results were identical to those presented here. We chose the present approach for ease of communication. 
+
+**Optimisation.** Quadrature provides a method to approximate the marginal likelihood for any given set of population parameters. Population parameters are then optimised to maximise the likelihood using BFGS. 
+
+**Individual estimates.** Every individual's $\tau$ and $\gamma$ is their posterior mean, computed as the average of the quadrature values weighted by the population density and the person's likelihood. Individual estimates therefore borrow strength from the population distribution, which pulls individuals with less data towards the population mean.
+
+We compared this approach with several others, including a full Bayesian estimation using Stan. The Stan results were qualitatively identical to those presented here. We chose the present approach for ease of communication. 
 
 ## S3. Parameter recovery
 
-**Method.** Each simulation:
+To compute the ability of the models to recover the original parameters, we simulate data and then use the models to recompute the parameters from the simulated data. The procedure is as follows: 
 
-1. draws a true $\tau$ (M1) or ($\tau$, $\gamma$) (M2) for every participant from the distribution fitted to the real data with the base rate frequencies;
-2. simulates as many frame choices as that participant actually made;
-3. refits the model and compares the estimated value with the true value.
+1. draw a true $\tau$ (M1) or ($\tau$, $\gamma$) (M2) for every participant from the distribution fitted to the real data with the base rate frequencies;
+2. simulate as many frame choices as that participant actually made;
+3. refit the model and compare the estimated value with the true value.
 
-There are 20 simulations for M1 and 10 for M2. For M1, the pooled estimates are also compared with unpooled per-person maximum likelihood.
+We use 20 simulations for M1 and 10 for M2. For M1, we also compare the pooled and unpooled estimates. 
 
 ```{r s3-m1, cache=TRUE, results = "asis"}
 # unpooled per-person maximum-likelihood tau (search limited to 0.02 ... 50)
@@ -1864,7 +1949,7 @@ rec1 <- map_dfr(1:20, rec1_once)
 # recovery of each person's tau, one row per estimation approach
 rec1 %>%
   # keep the simulation number and the two correlations with the true tau
-  select(rep, `M1 (pooled)` = r_pooled, `Per person (unpooled)` = r_unpooled) %>%
+  select(rep, `Pooled (M1)` = r_pooled, `Per person (unpooled)` = r_unpooled) %>%
   # long format: one row per simulation and approach
   pivot_longer(-rep, names_to = "Approach", values_to = "r") %>%
   # mean and sd of the correlation across the 20 simulations for each approach
@@ -1934,31 +2019,27 @@ r2s <- summarise(rec2, across(-rep, mean))
 
 **Results.**
 
-* **M1.** Pooled estimates recover each person's $\tau$ well (mean *r* = `r f2(r1s$r_pooled)` with the true values) and the population mean and SD of $\log \tau$ almost exactly (`r f2(r1s$mu_hat)` vs `r f2(fits_br$m1$mu)`; `r f2(r1s$sigma_hat)` vs `r f2(fits_br$m1$sigma)`). Unpooled estimates are worse and unstable (mean *r* = `r f2(r1s$r_unpooled)`, SD across simulations `r f2(sd(rec1$r_unpooled))`; Figure S1).
-* **M2.** Each person's $\tau$ and $\gamma$ are recovered at *r* = `r f2(r2s$r_tau)` and `r f2(r2s$r_gamma)`. $\tau$'s population parameters are precise. $\gamma$'s mean (`r f2(r2s$mu_gamma)` vs `r f2(fits_br$m2$mu[2])`) and SD (`r f2(r2s$sd_gamma)` vs `r f2(fits_br$m2$sd_gamma)`) are unbiased on average but vary from run to run (SDs `r f2(sd(rec2$mu_gamma))` and `r f2(sd(rec2$sd_gamma))`).
+* **M1.** Pooled estimates recover each person's $\tau$ with mean *r* = `r f2(r1s$r_pooled)` with the true values. The population mean and SD of $\log \tau$ are reproduced almost exactly (`r f2(r1s$mu_hat)` vs `r f2(fits_br$m1$mu)`; `r f2(r1s$sigma_hat)` vs `r f2(fits_br$m1$sigma)`). Unpooled estimates recover each person's $\tau$ less well (mean *r* = `r f2(r1s$r_unpooled)`, SD across simulations `r f2(sd(rec1$r_unpooled))`; Figure S1).
 
-These correlations mean that simulated person estimates share about `r round(100 * r1s$r_pooled^2)`% (M1 $\tau$), `r round(100 * r2s$r_tau^2)`% (M2 $\tau$) and `r round(100 * r2s$r_gamma^2)`% (M2 $\gamma$) of their variance with the true values. The estimates are useful for correlational work but noisy, as Supplementary S10 shows for each study. $\gamma$'s population values are imprecise.
+* **M2.** Correlations between true and estimated values for each person's $\tau$ and $\gamma$ are *r* = `r f2(r2s$r_tau)` and `r f2(r2s$r_gamma)`. $\tau$'s population parameters recover the original values closely. $\gamma$'s mean (`r f2(r2s$mu_gamma)` vs `r f2(fits_br$m2$mu[2])`) and SD (`r f2(r2s$sd_gamma)` vs `r f2(fits_br$m2$sd_gamma)`) show limited bias on average, producing results close to the true value, though estimates vary across simulations (SDs `r f2(sd(rec2$mu_gamma))` and `r f2(sd(rec2$sd_gamma))`).
+
+These correlations mean that simulated person estimates share about `r round(100 * r1s$r_pooled^2)`% (M1 $\tau$), `r round(100 * r2s$r_tau^2)`% (M2 $\tau$) and `r round(100 * r2s$r_gamma^2)`% (M2 $\gamma$) of their variance with the true values. 
 
 
 ## S4. Sensitivity of the irrealis coding
 
-**Question.** The irrealis coding rests on English cues that are ambiguous (Methods; Supplementary S1). Do the main results depend on the coding decisions most open to doubt?
+The irrealis coding in the main manuscript relies on a deterministic coding that will not be precisely accurate in English, which is sometimes ambiguous (Methods; Supplementary S1). We address this by computing several variant codings for irrealis, as follows: 
 
-**Variants.** Three question-level codings are compared:
 
 * **Main:** contains *would*, *could*, *might* or *what if*, as in the main text.
 * **Without *would you/I/we*:** questions whose only irrealis cue is *would you*, *would I* or *would we* are recoded as realis. These include hypothetical preferences and procedures ("Would you wear this sock?", "How would you sharpen it?"), which are hypothetical but closer to polite or practical questions.
 * **Strict:** only the least ambiguous counterfactual marking counts: an *if*-clause with fake-past or modal morphology, modal + *have* + participle, or *what if*, *imagine*, *suppose*, *pretend*. Bare *would* and all remote-possibility cues (including *could*) are excluded. Unlike the other two codings, this one also counts a few questions without any of the four words (for example, *imagine* questions).
 
-For the choice model, Model 2 is also refitted with a **narrow frame-level indicator**: only *would*, *might* and *what if*. This drops *could*, which is often an ability question.
-
-**Analyses.** For each question-level variant:
+For each question-level variant we compute the following:
 
 1. the mixed model of complexity on irrealis from Results 1;
 2. the person-level correlation of irrealis proportion with AUT originality;
-3. the Results 2 regressions with age, education and AQT fluency as covariates, without and with AQT complexity.
-
-For the narrow-frame Model 2, the Results 4 regressions of AUT originality on $\tau$ and $\gamma$ are repeated.
+3. the analyses from section 2 of the Results, computing regressions with age, education and AQT fluency as covariates, with and without AQT complexity.
 
 ```{r s4-codings, results = "asis"}
 # the same text normalisation as the flavour coder
@@ -1994,9 +2075,9 @@ qc <- mutate(qc,
              irr_no_wy = as.integer(no_wy),
              irr_strict = as.integer(strict))
 # number and share of irrealis questions under each coding
-s7_n <- qc %>%
-  summarise(across(c(irr_main, irr_no_wy, irr_strict), list(n = sum, prop = mean)))
-papaja::apa_table(s7_n, digits = 3, caption = "Number and share of irrealis questions under each coding.", font_size = "small")
+# s7_n <- qc %>%
+#   summarise(across(c(irr_main, irr_no_wy, irr_strict), list(n = sum, prop = mean)))
+# papaja::apa_table(s7_n, digits = 3, caption = "Number and share of irrealis questions under each coding.", font_size = "small")
 ```
 
 ```{r s4-models, results = "asis"}
@@ -2022,11 +2103,15 @@ s7_one <- function(v) {
   # regressions with covariates, without and with AQT complexity
   r1 <- std_reg(pp, "AUT_Ocsai", "p")
   r2 <- std_reg(pp, "AUT_Ocsai", c("p", "AQT_Complexity"))
+  # the rank of the proportion in place of the proportion, with AQT complexity
+  pp <- mutate(pp, p_rank = rank(p))
+  r3 <- std_reg(pp, "AUT_Ocsai", c("p_rank", "AQT_Complexity"))
   tibble(coding = s7_vars[v], n_irrealis = sum(qc[[v]]),
          b_complexity = b, se_complexity = se,
          r_originality = ct$estimate, p_r = ct$p.value, rho_originality = rho,
          beta_cov = r1$estimate[r1$term == "p"], p_cov = r1$p.value[r1$term == "p"],
-         beta_cx = r2$estimate[r2$term == "p"], p_cx = r2$p.value[r2$term == "p"])
+         beta_cx = r2$estimate[r2$term == "p"], p_cx = r2$p.value[r2$term == "p"],
+         beta_rank = r3$estimate[r3$term == "p_rank"], p_rank = r3$p.value[r3$term == "p_rank"])
 }
 # all three codings, one row each
 s7_tab <- map_dfr(names(s7_vars), s7_one)
@@ -2040,79 +2125,88 @@ s7_labels <- c(n_irrealis = "Irrealis questions",
                beta_cov = "beta (covariates: age, education, AQT fluency)",
                p_cov = "p for beta with covariates",
                beta_cx = "beta (covariates plus AQT complexity)",
-               p_cx = "p for beta plus AQT complexity")
+               p_cx = "p for beta plus AQT complexity",
+               beta_rank = "beta for rank (covariates plus AQT complexity)",
+               p_rank = "p for beta for rank")
 # turn the table on its side: one row per statistic, one column per coding
-s7_tab %>%
-  # the count as a whole number
-  mutate(n_irrealis = formatC(as.integer(n_irrealis), format = "d"),
-         # everything else to three decimals
-         across(-c(coding, n_irrealis), ~ formatC(unname(.x), format = "f", digits = 3))) %>%
-  # long format: one row per coding and statistic
-  pivot_longer(-coding, names_to = "Statistic") %>%
-  # wide format: one column per coding
-  pivot_wider(names_from = coding, values_from = value) %>%
-  # replace the short names with the written-out labels
-  mutate(Statistic = s7_labels[Statistic]) %>%
-  # print the table in small text, statistic names left-aligned and numbers right-aligned
-  papaja::apa_table(align = c("l", "r", "r", "r"), font_size = "footnotesize",
-                    caption = "Main results under three irrealis codings: main (would, could, might, what if), without would you/I/we, and strict.")
-```
-
-```{r s4-m2, cache=TRUE}
-# narrow frame-level indicator: would, might and what if only
-irr_narrow <- as.integer(units %in% c("would", "might", "what if"))
-# Model 2 with the base rate and the narrow indicator
-m2_narrow <- m2_fit(N, Xbr, irr_narrow)
-```
-
-```{r s4-m2-reg, results = "asis"}
-# person estimates from the narrow-frame Model 2
-pc <- mutate(pc, tau_n = m2_narrow$tau, gamma_n = m2_narrow$gamma)
-# the Results 4 regressions with the narrow-frame estimates
-s7_reg <- bind_rows(
-  mutate(std_reg(pc, "AUT_Ocsai", c("tau_n", "gamma_n")), model = "a: tau + gamma"),
-  mutate(std_reg(pc, "AUT_Ocsai", c("tau_n", "gamma_n", "p_what")), model = "b: + what share"),
-  mutate(std_reg(pc, "AUT_Ocsai", c("tau_n", "gamma_n", "p_what", "AQT_Complexity")),
-         model = "c: + AQT complexity"))
-s7_reg %>%
-  select(model, term, estimate, std.error, p.value, n) %>%
-  papaja::apa_table(digits = 3, caption = "Regressions of AUT originality on the narrow-frame Model 2 estimates.")
+# s7_tab %>%
+#   # the count as a whole number
+#   mutate(n_irrealis = formatC(as.integer(n_irrealis), format = "d"),
+#          # everything else to three decimals
+#          across(-c(coding, n_irrealis), ~ formatC(unname(.x), format = "f", digits = 3))) %>%
+#   # long format: one row per coding and statistic
+#   pivot_longer(-coding, names_to = "Statistic") %>%
+#   # wide format: one column per coding
+#   pivot_wider(names_from = coding, values_from = value) %>%
+#   # replace the short names with the written-out labels
+#   mutate(Statistic = s7_labels[Statistic]) %>%
+#   # print the table in small text, statistic names left-aligned and numbers right-aligned
+#   papaja::apa_table(align = c("l", "r", "r", "r"), font_size = "footnotesize",
+#                     caption = "Main results under three irrealis codings: main (would, could, might, what if), without would you/I/we, and strict.")
 ```
 
 ```{r s4-inline, include=FALSE}
 # helper: one value from the coding table
 g7 <- function(v, col) s7_tab[[col]][s7_tab$coding == s7_vars[v]]
-# helper: one narrow-frame regression coefficient
-gr7 <- function(m, tm, col) s7_reg[[col]][s7_reg$model == m & s7_reg$term == tm]
 ```
 
-**Results.**
+**Results**
 
-* **How many questions count.** Irrealis questions number `r g7("irr_main","n_irrealis")` under the main coding, `r g7("irr_no_wy","n_irrealis")` without *would you/I/we*, and `r g7("irr_strict","n_irrealis")` under the strict coding.
-* **Complexity (Results 1).** The irrealis effect on complexity is `r if (all(s7_tab$b_complexity >= s7_tab$b_complexity[1] - 1e-9)) "the same or larger" else "similar"` under every coding: `r f2(g7("irr_main","b_complexity"))`, `r f2(g7("irr_no_wy","b_complexity"))` and `r f2(g7("irr_strict","b_complexity"))` Bloom points (all *p* < .001). The strictest marking of counterfactuality goes with the most complex questions.
-* **Originality (Results 2).** Irrealis proportion correlates with AUT originality under every coding (*r* = `r f2(g7("irr_main","r_originality"))`, `r f2(g7("irr_no_wy","r_originality"))` and `r f2(g7("irr_strict","r_originality"))`). It survives age, education and AQT fluency as covariates ($\beta$ = `r f2(g7("irr_main","beta_cov"))`, `r f2(g7("irr_no_wy","beta_cov"))`, `r f2(g7("irr_strict","beta_cov"))`). Under no coding does it predict originality beyond AQT complexity ($\beta$ = `r f2(g7("irr_main","beta_cx"))`, `r f2(g7("irr_no_wy","beta_cx"))`, `r f2(g7("irr_strict","beta_cx"))`). The strict coding gives a weaker rank correlation ($\rho$ = `r f2(g7("irr_strict","rho_originality"))`), because only `r g7("irr_strict","n_irrealis")` questions qualify and most people have none.
-* **Narrow frame indicator (Results 4).** With only *would*, *might* and *what if* as irrealis frames, Model 2 fits worse than with the main indicator (log-likelihood `r f2(m2_narrow$logLik, 1)` vs `r f2(fits_br$m2$logLik, 1)`, same number of parameters). The regressions on AUT originality give a similar pattern to Results 4 (main-indicator values in brackets):
-    * with age, education and AQT fluency as covariates, $\tau$ = `r f2(gr7("a: tau + gamma","tau_n","estimate"))` (*p* `r fp(gr7("a: tau + gamma","tau_n","p.value"))`) [`r f2(gb4("Base rate","a: tau + gamma","tau","estimate"))`] and $\gamma$ = `r f2(gr7("a: tau + gamma","gamma_n","estimate"))` (*p* `r fp(gr7("a: tau + gamma","gamma_n","p.value"))`) [`r f2(gb4("Base rate","a: tau + gamma","gamma","estimate"))`];
-    * with *what* share and AQT complexity added, $\tau$ = `r f2(gr7("c: + AQT complexity","tau_n","estimate"))` (*p* `r fp(gr7("c: + AQT complexity","tau_n","p.value"))`) [`r f2(gb4("Base rate","c: + AQT complexity","tau","estimate"))`] and $\gamma$ = `r f2(gr7("c: + AQT complexity","gamma_n","estimate"))` (*p* `r fp(gr7("c: + AQT complexity","gamma_n","p.value"))`) [`r f2(gb4("Base rate","c: + AQT complexity","gamma","estimate"))`].
+* **How many questions count.** There are `r g7("irr_main","n_irrealis")` irrealis questions under the main coding, `r g7("irr_no_wy","n_irrealis")` without *would you/I/we*, and `r g7("irr_strict","n_irrealis")` under the strict coding.
+* **Complexity (Results Section 1).** The irrealis effect on complexity is `r if (all(s7_tab$b_complexity >= s7_tab$b_complexity[1] - 1e-9)) "the same or larger" else "similar"` under every coding: `r f2(g7("irr_main","b_complexity"))`, `r f2(g7("irr_no_wy","b_complexity"))` and `r f2(g7("irr_strict","b_complexity"))` Bloom points (all *p* < .001). 
+* **Originality (Results Section 2).** Irrealis proportion correlates with AUT originality in each coding (Pearson correlation for main: *r* = `r f2(g7("irr_main","r_originality"))`, *p* `r fp(g7("irr_main","p_r"))`; without *would you/I/we*: *r* = `r f2(g7("irr_no_wy","r_originality"))`, *p* `r fp(g7("irr_no_wy","p_r"))`; strict: *r* = `r f2(g7("irr_strict","r_originality"))`, *p* `r fp(g7("irr_strict","p_r"))`). In a linear regression including age, education and AQT fluency as covariates, irrealis proportion persists as a predictor (main: $\beta$ = `r f2(g7("irr_main","beta_cov"))`, *p* `r fp(g7("irr_main","p_cov"))`; without *would you/I/we*: $\beta$ = `r f2(g7("irr_no_wy","beta_cov"))`, *p* `r fp(g7("irr_no_wy","p_cov"))`; strict: $\beta$ = `r f2(g7("irr_strict","beta_cov"))`, *p* `r fp(g7("irr_strict","p_cov"))`). Adding AQT complexity into the regression model, the irrealis proportion is not a reliable predictor in any coding (main: $\beta$ = `r f2(g7("irr_main","beta_cx"))`, *p* `r fp(g7("irr_main","p_cx"))`; without *would you/I/we*: $\beta$ = `r f2(g7("irr_no_wy","beta_cx"))`, *p* `r fp(g7("irr_no_wy","p_cx"))`; strict: $\beta$ = `r f2(g7("irr_strict","beta_cx"))`, *p* `r fp(g7("irr_strict","p_cx"))`). The rank remains reliable under the first two codings but not under the strict coding (main: $\beta$ = `r f2(g7("irr_main","beta_rank"))`, *p* `r fp(g7("irr_main","p_rank"))`; without *would you/I/we*: $\beta$ = `r f2(g7("irr_no_wy","beta_rank"))`, *p* `r fp(g7("irr_no_wy","p_rank"))`; strict: $\beta$ = `r f2(g7("irr_strict","beta_rank"))`, *p* `r fp(g7("irr_strict","p_rank"))`). The strict coding gives a weaker Spearman rank correlation ($\rho$ = `r f2(g7("irr_strict","rho_originality"))`, *p* `r with(inner_join(summarise(group_by(qc, ID), p = mean(irr_strict)), raz, by = "ID"), fp(cor.test(p, AUT_Ocsai, method = "spearman", exact = FALSE)$p.value))`), because only `r g7("irr_strict","n_irrealis")` questions qualify and this leaves most individuals without irrealis questions.
 
-  $\gamma$ is somewhat weaker without *could*, and $\tau$ is essentially unchanged.
+In sum, the question-level results are largely robust to how irrealis is coded, with some variation as the coding becomes more strict and limits sample size. 
 
-**Take-home.** The question-level results are robust to how irrealis is coded. Hypothetical framing goes with more complex questions and more original AUT responses whether or not *would you* questions are counted, and even under the strictest definition. Under every coding the originality link is shared with AQT complexity.
 
-The model-based irrealis bias $\gamma$ does not depend on counting *could*, which is often an ability question, as an irrealis frame: without it, $\gamma$ still predicts originality with age, education and AQT fluency as covariates, although its effect is somewhat smaller. With *what* share and AQT complexity in the model, $\gamma$ is `r if (gr7("c: + AQT complexity","gamma_n","p.value") < .05) "still reliable" else "borderline"` under the narrow indicator (*p* `r fp(gr7("c: + AQT complexity","gamma_n","p.value"))`). The flattening parameter $\tau$ does not depend on this choice.
+```{r s4-what, results = "asis"}
+# does the link with originality depend on the frame "what"? remove "what" and refit model 2
+keep_w <- units != "what"
+# choice counts without "what"
+Nw <- N[, keep_w]
+# people who still have at least one frame choice
+has_w <- rowSums(Nw) > 0
+# total uses of each remaining frame
+tot_w <- colSums(Nw)
+# leave-one-out log base rates for the remaining frames, computed as in the main analysis
+Xw <- t(apply(Nw, 1, function(r) log((tot_w - r + .5) / sum(tot_w - r + .5))))
+# model 2 with each frequency source
+m2w_br <- m2_fit(Nw[has_w, ], Xw[has_w, ], irr_units[keep_w])
+m2w_us <- m2_fit(Nw[has_w, ], Xus[has_w, keep_w], irr_units[keep_w])
+# add the new person estimates to the person data
+pcw <- mutate(pc[has_w, ], tau_wb = m2w_br$tau, gamma_wb = m2w_br$gamma,
+              tau_wu = m2w_us$tau, gamma_wu = m2w_us$gamma)
+# originality on tau and gamma, with age, education and aqt fluency as covariates
+s4w <- bind_rows(
+  mutate(std_reg(pcw, "AUT_Ocsai", c("tau_wb", "gamma_wb")), source = "Base rate"),
+  mutate(std_reg(pcw, "AUT_Ocsai", c("tau_wu", "gamma_wu")), source = "SUBTLEX-US")) %>%
+  # simpler parameter names
+  mutate(term = ifelse(grepl("^tau", term), "tau", "gamma"))
+# each person's share of "what" questions as the only predictor besides the covariates
+s4_share <- std_reg(pc, "AUT_Ocsai", "p_what")
+# helper: one value from the regressions without "what"
+gw <- function(src, tm, col) s4w[[col]][s4w$source == src & s4w$term == tm]
+# print the table
+# s4w %>%
+#   transmute(Source = source, Parameter = term, beta = f2(estimate), SE = f2(std.error), p = sub("= ", "", fp(p.value)), n) %>%
+#   papaja::apa_table(caption = "Regressions of AUT originality on Model 2 estimates with the frame what removed from the choice set. Covariates: age, education and AQT fluency.")
+```
+
+
+**Dependence on *what*.** Many of the non-irrealis questions are *what* questions. A person's share of *what* questions predicts lower originality ($\beta$ = `r f2(s4_share$estimate)`, *p* `r fp(s4_share$p.value)`). We can remove *what* from the choice set and refit Model 2 to evaluate the impact of these *what* questions. The results show that $\gamma$ still predicts originality (base rate: $\beta$ = `r f2(gw("Base rate","gamma","estimate"))`, *p* `r fp(gw("Base rate","gamma","p.value"))`; SUBTLEX-US: $\beta$ = `r f2(gw("SUBTLEX-US","gamma","estimate"))`, *p* `r fp(gw("SUBTLEX-US","gamma","p.value"))`), but $\tau$ predicts originality only with the population base rate (base rate: $\beta$ = `r f2(gw("Base rate","tau","estimate"))`, *p* `r fp(gw("Base rate","tau","p.value"))`; SUBTLEX-US: $\beta$ = `r f2(gw("SUBTLEX-US","tau","estimate"))`, *p* `r fp(gw("SUBTLEX-US","tau","p.value"))`).
 
 
 ## S5. Hypotheticals expressed without *would*, *could*, *might* or *what if*
 
-**Question.** English offers other ways to ask about a hypothetical, such as *imagine* or *pretend*, a fake-past *if*-clause ("if you were to recreate it") or likelihood words ("How likely is it to lose its partner?"). The word rule used throughout codes these questions as realis. Does counting them as irrealis change the results?
+English offers other ways to invoke irrealis, such as using *imagine* or *pretend* or likelihood words ("How likely is it to lose its partner?"). The word rule used in the main manuscript codes these questions as realis. As the results below show, counting them as irrealis does not qualitatively change the results. 
 
-**Analyses.** A broad coding counts a question as irrealis if it is irrealis under the main rule or carries one of these other cues (the modal flavour rules of Supplementary S1 without the requirement for one of the four words). For the main and the broad coding:
+This 'broad' coding counts a question as irrealis if it is irrealis under the main rule or carries one of these other cues (the modal flavour rules of Supplementary S1 without the requirement for one of the four words). For the main and the broad coding, we evaluate the following:
 
-1. the mixed models of complexity on irrealis from Results 1, without and with question length;
-2. the person-level correlation of irrealis proportion with AUT originality, and the Results 2 regressions with age, education and AQT fluency as covariates, without and with AQT complexity;
+1. the mixed models of complexity on irrealis from section 1 of the Results, with and without question length;
+2. the person-level correlation of irrealis proportion with AUT originality, and the Results section 2 regressions with age, education and AQT fluency as covariates, with and without AQT complexity;
 3. the correlation of each person's irrealis proportion with $\gamma$ (base rate).
 
-The choice models (Results 3 and 4) do not depend on this choice: they model lead frames, and none of these cues is one of the four irrealis frames.
+The choice models (sections 3 and 4 of the Results) do not depend on this choice, as our models only predict lead frames.
 
 ```{r s5, results = "asis"}
 # the two codings compared: the main word rule and the broad coding
@@ -2166,20 +2260,20 @@ s5_labels <- c(questions = "Irrealis questions",
                p_cx = "p for beta plus AQT complexity",
                r_gamma = "r with person gamma (M2)")
 # turn the table on its side: one row per statistic, one column per coding
-s5_tab %>%
-  # counts as whole numbers
-  mutate(across(c(questions, people), ~ formatC(as.integer(.x), format = "d")),
-         # everything else to three decimals
-         across(-c(coding, questions, people), ~ formatC(.x, format = "f", digits = 3))) %>%
-  # long format: one row per coding and statistic
-  pivot_longer(-coding, names_to = "Statistic") %>%
-  # wide format: one column per coding
-  pivot_wider(names_from = coding, values_from = value) %>%
-  # replace the short names with the written-out labels
-  mutate(Statistic = s5_labels[Statistic]) %>%
-  # print the table in small text, statistic names left-aligned and numbers right-aligned
-  papaja::apa_table(align = c("l", "r", "r"), font_size = "footnotesize",
-                    caption = "Main results under the main irrealis rule and the broad coding.")
+# s5_tab %>%
+#   # counts as whole numbers
+#   mutate(across(c(questions, people), ~ formatC(as.integer(.x), format = "d")),
+#          # everything else to three decimals
+#          across(-c(coding, questions, people), ~ formatC(.x, format = "f", digits = 3))) %>%
+#   # long format: one row per coding and statistic
+#   pivot_longer(-coding, names_to = "Statistic") %>%
+#   # wide format: one column per coding
+#   pivot_wider(names_from = coding, values_from = value) %>%
+#   # replace the short names with the written-out labels
+#   mutate(Statistic = s5_labels[Statistic]) %>%
+#   # print the table in small text, statistic names left-aligned and numbers right-aligned
+#   papaja::apa_table(align = c("l", "r", "r"), font_size = "footnotesize",
+#                     caption = "Main results under the main irrealis rule and the broad coding.")
 
 ```
 
@@ -2197,8 +2291,8 @@ max13 <- max(abs(unlist(s5_tab[2, c("b_raw", "b_length", "r_originality", "beta_
 
 **Results.** The broad coding adds `r n_broad_only` questions (`r g13("irrealis","questions")` to `r g13("irr_broad","questions")`) and `r g13("irr_broad","people") - g13("irrealis","people")` people with at least one irrealis question (`r g13("irrealis","people")` to `r g13("irr_broad","people")`).
 
-* **Complexity (Results 1).** Irrealis questions are `r f2(g13("irrealis","b_raw"))` Bloom points more complex under the main rule and `r f2(g13("irr_broad","b_raw"))` under the broad coding; with question length controlled, `r f2(g13("irrealis","b_length"))` and `r f2(g13("irr_broad","b_length"))`.
+* **Complexity (Results 1).** Irrealis questions are `r f2(g13("irrealis","b_raw"))` Bloom points more complex than realis questions under the main rule and `r f2(g13("irr_broad","b_raw"))` under the broad coding; with question length controlled, `r f2(g13("irrealis","b_length"))` and `r f2(g13("irr_broad","b_length"))`.
 * **Originality (Results 2).** The correlation of irrealis proportion with AUT originality is *r* = `r f2(g13("irrealis","r_originality"))` (*p* `r fp(g13("irrealis","p_r"))`) under the main rule and `r f2(g13("irr_broad","r_originality"))` (*p* `r fp(g13("irr_broad","p_r"))`) under the broad coding. With age, education and AQT fluency as covariates, $\beta$ = `r f2(g13("irrealis","beta_cov"))` (*p* `r fp(g13("irrealis","p_cov"))`) and `r f2(g13("irr_broad","beta_cov"))` (*p* `r fp(g13("irr_broad","p_cov"))`). With AQT complexity added, $\beta$ = `r f2(g13("irrealis","beta_cx"))` (*p* `r fp(g13("irrealis","p_cx"))`) and `r f2(g13("irr_broad","beta_cx"))` (*p* `r fp(g13("irr_broad","p_cx"))`).
 * **Agreement with $\gamma$.** Each person's irrealis proportion correlates with base-rate $\gamma$ at *r* = `r f2(g13("irrealis","r_gamma"))` under the main rule and `r f2(g13("irr_broad","r_gamma"))` under the broad coding.
 
-**Take-home.** `r if (same13) paste0("Counting hypotheticals expressed without the four words as irrealis changes no estimate by more than ", f2(max13), " and changes none of the conclusions. The stricter word rule, which the choice models require, therefore does not affect the analyses presented.") else "Counting hypotheticals expressed without the four words as irrealis changes at least one conclusion; see the table above."`
+In sum, including new ways to express irrealis does not change the results or the conclusions. 

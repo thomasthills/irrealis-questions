@@ -1,62 +1,73 @@
-# Entropy and Irrealis in Question Asking and Creativity
+# Data
 
-Code to reproduce every analysis, table and figure in
+The participant and question data were collected by Raz, Diaz and Kenett (2026). The original authors publish them on the Open Science Framework, in the project "Question asking and Aging" (https://osf.io/7m64a/). They are not re-hosted in this repository.
 
-> Hills, T. T., & Hills, K. I. (in preparation). *Entropy and irrealis in question asking and creativity.* Submitted to the *Journal of Intelligence*.
+The first time `analysis.Rmd` is knitted, it downloads the three files it needs into this folder, so that first run needs an internet connection. It then checks each file against the MD5 checksum of the version we analysed, and stops with a message if the file differs. You can also download the files by hand from OSF and put them here under the same names.
 
-The analysis re-uses a published data set of 6,378 questions from 297 adults who completed the Alternative Questions Task (AQT) and the Alternative Uses Task (AUT) (Raz, Diaz & Kenett, 2026). The original authors publish these data on OSF (https://osf.io/7m64a/), and the analysis downloads them from there (see `data/README.md`). Each question is coded for its question frame and for irrealis (*would*, *could*, *might*, *what if*), and hierarchical choice models with a flattening parameter (τ) and an irrealis bias (γ) are fitted to each person's frame choices.
+| File | OSF location | MD5 |
+|---|---|---|
+| `YA + MA + OA.sav` | `Analysis/YA + MA + OA.sav` (https://osf.io/download/mf824/) | `08bd925e3076e3ca071066a8ed2b4b99` |
+| `AQT_Questions+ID_aging.xlsx` | `Results/AQT_Questions+ID_aging.xlsx` (https://osf.io/download/6b2c1e7ebe47b9820faada20/) | `9df4c2c9ce0854bdd10062a5dab75f10` |
+| `AUT_Ocsai2_results.csv` | `Results/AUT_Ocsai2_results.csv` (https://osf.io/download/6b30c82c17631715c16bbed2/) | `a5689d68bb997bad8a92d1f33e7577f8` |
 
-## Contents
+Please cite Raz, Diaz and Kenett (2026) when using these data.
 
-| File | What it is |
+## `YA + MA + OA.sav` (downloaded from OSF)
+
+One row per participant in Study 4, covering younger, middle-aged and older adults. The file has 308 rows. `analysis.Rmd` removes rows with a blank ID and IDs that appear more than once, which leaves 299. Columns used:
+
+| Column | Description |
 |---|---|
-| `analysis.Rmd` | the complete analysis and manuscript text (R Markdown, papaja); knitting it reproduces all numbers, tables and figures, including the Supplementary Materials |
-| `data/` | documentation of the input data (`data/README.md`) and a small SUBTLEX-US extract; the two OSF data files are downloaded here on the first run |
-| `merge26.bib` | references cited in the manuscript |
-| `install_packages.R` | installs the R packages used |
-| `LICENSE` | licence for the code |
-| `analysis.pdf` | the knitted output, for comparison with your own run |
+| `ID` | anonymous participant ID; links to the question file |
+| `AUT_Ocsai` | earlier OCSAI originality scores, for younger and older adults only; `analysis.Rmd` replaces them with the scores in `AUT_Ocsai2_results.csv` |
+| `AUT_MAD` | AUT maximum associative distance |
+| `AUT_Fluency` | AUT fluency: number of uses per object, averaged over the three objects |
+| `AQT_Fluency` | AQT fluency: number of questions per object, averaged over the three objects |
+| `AQT_Complexity` | AQT question complexity (Bloom's taxonomy, LLM-scored), the person's mean |
+| `Age` | age in years |
+| `Education` | years of education, as recorded in the original data |
+| `Old` | 1 for the older-adult group (101 people), 0 otherwise |
 
-## How to reproduce the results
+## `AUT_Ocsai2_results.csv` (downloaded from OSF)
 
-1. Install **R** (developed with R 4.5.0) and a **LaTeX** distribution (e.g. TeX Live or TinyTeX: `tinytex::install_tinytex()`). RStudio is convenient but not required.
-2. Install the R packages:
-   ```r
-   source("install_packages.R")
-   ```
-3. Knit the analysis, from this folder:
-   ```r
-   rmarkdown::render("analysis.Rmd")
-   ```
-   or open `analysis.Rmd` in RStudio and click **Knit**.
+AUT originality for all three age groups, one row per person (321 rows). These are the originality scores used in the analysis.
 
-The first run downloads the two data files from OSF into `data/`, so it needs an internet connection; later runs use the downloaded copies. Knitting writes `analysis.pdf` (manuscript and Supplementary Materials), the figures to `figures/`, and saved tables to `tables_couldIrrealis/`.
-
-**Run time.** A first run fits all choice models and runs the parameter-recovery simulations; it took about 4 minutes on an Apple-silicon laptop. Results are cached (`analysis_cache/`), so later runs take about a minute unless the code changes.
-
-**Reproducibility.** Random seeds are fixed in the code (`set.seed(2026)`), so the simulations and bootstrap intervals reproduce exactly with the package versions below. Other versions may change bootstrap or simulation results in the last decimal place.
-
-## Package versions used
-
-| Package | Version |
+| Column | Description |
 |---|---|
-| papaja | 0.1.4 |
-| tidyverse | 2.0.0 |
-| lme4 | 1.1.38 |
-| tidytext | 0.4.3 |
-| igraph | 2.3.3 |
-| patchwork | 1.3.2 |
-| survival | 3.8.6 |
-| haven | 2.5.5 |
-| readxl | 1.4.5 |
-| broom | 1.0.12 |
-| lmtest | 0.9.40 |
-| sandwich | 3.1.1 |
-| matrixStats | 1.5.0 |
-| knitr | 1.51 |
-| rmarkdown | 2.30 |
-| bookdown | 0.46 |
+| `ID` | anonymous participant ID; links to the participant file |
+| `Group` | age group: Younger, Middle or Older |
+| `N_AUT_responses` | number of alternative uses scored |
+| `AUT_Ocsai2` | AUT originality, scored with OCSAI (mean over responses) |
 
-## Citation
+When `analysis.Rmd` reads this file, it:
 
-If you use this code or the derived data, please cite the article above and the original data source (Raz, Diaz & Kenett, 2026; https://osf.io/7m64a/).
+1. restores two IDs that Excel had turned into numbers: `6.15E+05` is `614741e0`, and `6.61E+82` is `66057e78`;
+2. keeps only the 299 people in the cleaned participant data. This leaves out 20 older adults who are not in the participant file, and one ID that appears in two age groups;
+3. stops with a message if anyone has no score, or if the number of uses scored differs from `AUT_Fluency` in the participant file.
+
+## `AQT_Questions+ID_aging.xlsx` (downloaded from OSF)
+
+One row per question asked in the AQT in Study 4, 6,475 rows in all. After linking to the participant file, the analysis uses 6,378 questions from 297 people. Columns used:
+
+| Column | Description |
+|---|---|
+| `study` | study label (Study 4, by age group) |
+| `master_participant_id` | participant ID; the part after the underscore is `ID` |
+| `prompt_object` | the object the question is about (pencil, pillow or sock) |
+| `question_number` | order of the question within the participant's responses |
+| `question` | the question as typed, unedited |
+| `complexity_bloom` | question complexity on Bloom's taxonomy, scored by a fine-tuned large language model |
+
+We originally received these data as a CSV file. When `analysis.Rmd` reads this Excel file, it makes two small repairs so that the data match that CSV exactly:
+
+1. Saving the file in Excel format garbled 38 questions one extra time: those with curly apostrophes, curly quotes or a pound sign. They now contain "Ã". The code undoes that extra layer of encoding.
+2. 37 questions have a blank participant ID, which is read as missing; the code sets these back to blank. The analysis excludes these questions either way.
+
+## `subtlex_us_frame_words.xlsx` (included here)
+
+Word counts from the SUBTLEX-US corpus (Brysbaert & New, 2009) for the 25 words that make up the 23 question frames. The columns `Word` and `FREQcount` are as in the original SUBTLEX-US file, which its authors make freely available for research use. The analysis uses only these 25 rows.
+
+## Sources
+
+- Raz, T., Diaz, M. T., & Kenett, Y. N. (2026). The effect of aging on question-asking, divergent thinking, and problem-solving abilities. *Creativity Research Journal, 38*(3), 565–579. https://doi.org/10.1080/10400419.2025.2498916. Data: https://osf.io/7m64a/
+- Brysbaert, M., & New, B. (2009). Moving beyond Kučera and Francis: A critical evaluation of current word frequency norms and the introduction of a new and improved word frequency measure for American English. *Behavior Research Methods, 41*(4), 977–990.
